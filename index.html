@@ -22,6 +22,7 @@
         <a href="#work">Work</a>
         <a href="#projects">Projects</a>
         <a href="#certificates">Certificates</a>
+        <a href="#setup">Setup</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="lang" aria-label="Language">
@@ -44,8 +45,10 @@
       <dl class="glance">
         <div><dt>Now</dt><dd>System Engineer, Julius Baer</dd></div>
         <div><dt>Trained as</dt><dd>ICT-Fachmann EFZ, graduated <em>im Rang</em> with a 5.3</dd></div>
+        <div><dt>Age</dt><dd><span data-born="2004-11-24">22</span></dd></div>
         <div><dt>Lives in</dt><dd>Oberrieden, canton of Zurich</dd></div>
         <div><dt>Speaks</dt><dd>German, English (C1)</dd></div>
+        <div><dt>Runs</dt><dd>CachyOS with Hyprland (HyDE)</dd></div>
         <div><dt>Email</dt><dd><a href="mailto:josia.gisiger@ik.me">josia.gisiger@ik.me</a></dd></div>
         <div><dt>From Feb 2027</dt><dd>Military service as a Rettungssoldat</dd></div>
       </dl>
@@ -117,21 +120,27 @@
         <li>
           <h3>Cloud-native Bootcamp</h3>
           <p class="tech">AWS · Docker · GitLab</p>
-          <p>
-            Everything I built in the TBZ cloud-native course, done hands-on and documented in GitLab with two classmates.
-            On AWS: EC2 and S3, cloud-init, a custom VPC, load balancing with auto scaling, snapshots, and a client VPN with certificate authentication.
-            With containers: Docker and Podman, Compose, a five-node Docker Swarm, and Prometheus and Grafana monitoring with Trivy image scans.
-          </p>
+          <p>Everything I built in the TBZ cloud-native course, done hands-on and documented in GitLab with two classmates.</p>
+          <details class="fold">
+            <summary>What's in it</summary>
+            <p>
+              On AWS: EC2 and S3, cloud-init, a custom VPC, load balancing with auto scaling, snapshots, and a client VPN with certificate authentication.
+              With containers: Docker and Podman, Compose, a five-node Docker Swarm, and Prometheus and Grafana monitoring with Trivy image scans.
+            </p>
+          </details>
           <a class="more" href="https://gitlab.com/jogi_gl/cloud-native-bootcamp" target="_blank" rel="noopener">Read the documentation on GitLab</a>
         </li>
         <li>
           <h3>PowerShell-ToolBox</h3>
           <p class="tech">PowerShell · winget · JSON</p>
-          <p>
-            A modular PowerShell script that sets up, maintains and tweaks a Windows client. It installs apps through <code>winget</code> from a JSON config,
-            cleans temp files and the recycle bin, applies system tweaks, and runs custom scripts.
-            Built as the practical project (LB2) for module 122, <em>Abläufe mit einer Scriptsprache automatisieren</em>.
-          </p>
+          <p>A modular PowerShell script that sets up, maintains and tweaks a Windows client, built for module 122.</p>
+          <details class="fold">
+            <summary>What it does</summary>
+            <p>
+              It installs apps through <code>winget</code> from a JSON config, cleans temp files and the recycle bin, applies system tweaks, and runs custom scripts.
+              It was the practical project (LB2) for module 122, <em>Abläufe mit einer Scriptsprache automatisieren</em>.
+            </p>
+          </details>
           <a class="more" href="https://github.com/josiagisiger/PowerShell-ToolBox" target="_blank" rel="noopener">View the code on GitHub</a>
         </li>
         <li>
@@ -146,10 +155,14 @@
         <li>
           <h3>PowerShell learning path</h3>
           <p class="tech">PowerShell · ps2exe</p>
-          <p>
-            Ten standalone tools, from basic to advanced: system info, file inventories, safe copying with error logging, backups and a live health monitor,
-            up to a support-dump utility packaged as an <code>.exe</code> with <code>ps2exe</code>.
-          </p>
+          <p>Ten standalone PowerShell tools that go from basic to advanced.</p>
+          <details class="fold">
+            <summary>The ten tools</summary>
+            <p>
+              System info, file inventories, safe copying with error logging, backups and a live health monitor,
+              up to a support-dump utility packaged as an <code>.exe</code> with <code>ps2exe</code>.
+            </p>
+          </details>
           <a class="more" href="https://github.com/josiagisiger/PowerShell-Learning" target="_blank" rel="noopener">View the code on GitHub</a>
         </li>
         <li>
@@ -159,6 +172,18 @@
           <a class="more" href="https://github.com/NoctisNex/LuaCraft/pull/1" target="_blank" rel="noopener">View my contribution</a>
         </li>
       </ul>
+    </section>
+
+    <section id="setup" class="wrap block">
+      <h2>My setup at home</h2>
+      <p class="intro">Linux has been my daily driver for almost a year.</p>
+      <dl class="specs">
+        <div><dt>Distribution</dt><dd>CachyOS, an Arch-based distribution with performance-tuned kernels</dd></div>
+        <div><dt>Desktop</dt><dd>Hyprland, a tiling Wayland compositor, set up with the HyDE dotfiles</dd></div>
+        <div><dt>File system</dt><dd>Btrfs with Snapper snapshots that boot straight from Limine, so a bad update is one rollback away</dd></div>
+        <div><dt>Self-hosting</dt><dd>Immich photo server on Hetzner Cloud, see <a href="#projects">Things I've built</a></dd></div>
+      </dl>
+      <p class="setup-note">Running it every day is how I keep practising Linux outside of work: packages, updates, troubleshooting and configuring my own desktop.</p>
     </section>
 
     <section id="certificates" class="wrap block split">
@@ -257,8 +282,8 @@
             <h3>Cloud-native Bootcamp</h3>
             <p class="where">TBZ Technische Berufsschule Zürich</p>
             <p>
-              <em>Vorkurs Cloud-native, DevOps und Container</em>: Git, Linux and SSH first, then modules 346 (cloud) and 169 (containers) from the
-              Informatiker/in EFZ Plattformentwicklung curriculum. Each module was assessed with hands-on competence checks that I documented and explained to the coach.
+              <em>Vorkurs Cloud-native, DevOps und Container</em>: Git, Linux and SSH, then modules 346 (cloud) and 169 (containers) from the Informatiker/in EFZ Plattformentwicklung curriculum.
+              Each module was assessed with hands-on competence checks that I explained to the coach.
             </p>
           </div>
         </li>
@@ -399,6 +424,13 @@
   </footer>
 
   <script>
+    // Age from date of birth
+    document.querySelectorAll('[data-born]').forEach(function (el) {
+      var b = new Date(el.dataset.born), n = new Date();
+      var age = n.getFullYear() - b.getFullYear();
+      if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) age--;
+      el.textContent = age;
+    });
     // Keep the current section when switching language
     document.querySelectorAll('.lang a').forEach(function (a) {
       a.addEventListener('click', function () { a.hash = location.hash; });

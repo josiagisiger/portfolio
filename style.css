@@ -395,3 +395,44 @@ code {
   .skills { grid-template-columns: 1fr; }
   .glance div { grid-template-columns: 6.5rem 1fr; }
 }
+
+/* Home setup: spec sheet */
+.specs {
+  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 48px;
+}
+.specs div {
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+.specs dt {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 2px;
+}
+.specs dd { margin: 0; color: var(--muted); }
+.setup-note { max-width: 62ch; margin-top: 18px; }
+#setup { padding-top: 96px; }
+
+/* Folded project details */
+.fold summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::after { content: "+"; margin-left: 8px; }
+.fold[open] summary::after { content: "\2013"; }
+.fold p { margin-top: 0; }
+
+@media (max-width: 800px) {
+  .specs { grid-template-columns: 1fr; }
+  #setup { padding-top: 72px; }
+}
