@@ -2,6 +2,10 @@
 
 # portfolio
 
-Personal website of Josia Gisiger, hosted with GitHub Pages at https://josiagisiger.github.io/portfolio/.
+Personal website of Josia Gisiger, hosted with GitHub Pages:
 
-Plain HTML and CSS, no build step. Edit `index.html` and push to `main` to update the site.
+- English: https://josiagisiger.github.io/portfolio/
+- German: https://josiagisiger.github.io/portfolio/de/
+
+Plain HTML and CSS, no build step. `index.html` is the English page and `de/index.html` the German one; both share `style.css`.
+Keep the two pages in sync when changing content, and push to `main` to update the site.

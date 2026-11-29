@@ -3,62 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
   <title>Josia Gisiger</title>
-  <meta name="description" content="Josia Gisiger, system engineer at Julius Baer in Zurich. Experience, projects, certifications and skills.">
+  <meta name="description" content="Josia Gisiger, system engineer at Julius Baer in Zurich. Work, projects, certificates and skills.">
+  <link rel="alternate" hreflang="en" href="https://josiagisiger.github.io/portfolio/">
+  <link rel="alternate" hreflang="de" href="https://josiagisiger.github.io/portfolio/de/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a href="#top" class="brand">jogi<span>.</span></a>
-      <nav>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="name" href="#top">Josia Gisiger</a>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
         <a href="#projects">Projects</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#skills">Skills</a>
+        <a href="#certificates">Certificates</a>
         <a href="#contact">Contact</a>
       </nav>
+      <div class="lang" aria-label="Language">
+        <a href="./" aria-current="page">EN</a>
+        <a href="de/" hreflang="de" lang="de">DE</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <section class="hero wrap">
-      <p class="eyebrow">System Engineer · Oberrieden, Zurich</p>
-      <h1>Hi, I'm Josia Gisiger.</h1>
-      <p class="lead">
-        I'm a system engineer in the Core Application Operation team at Julius Baer, where I did my apprenticeship as ICT-Fachmann EFZ.
-        I look after the standard workplace (OS, base applications, Microsoft apps and services, Adobe and browsing) and evaluate and install non-standard software.
-        In my free time I lead camps for Cevi and serve in the local volunteer fire brigade.
-      </p>
-      <div class="cta">
-        <a class="btn primary" href="#projects">See my projects</a>
-        <a class="btn" href="https://github.com/josiagisiger" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/josia-gisiger/" target="_blank" rel="noopener">LinkedIn</a>
+      <div>
+        <h1>Josia Gisiger</h1>
+        <p class="subtitle">System engineer at Julius Baer in Zurich, looking after the bank's standard workplace.</p>
+        <p class="hero-links">
+          <a href="mailto:josia.gisiger@ik.me">Email me</a>
+          <a href="https://github.com/josiagisiger" target="_blank" rel="noopener">See my code on GitHub</a>
+        </p>
       </div>
+      <dl class="glance">
+        <div><dt>Now</dt><dd>System Engineer, Julius Baer</dd></div>
+        <div><dt>Trained as</dt><dd>ICT-Fachmann EFZ, graduated <em>im Rang</em> with a 5.3</dd></div>
+        <div><dt>Lives in</dt><dd>Oberrieden, canton of Zurich</dd></div>
+        <div><dt>Speaks</dt><dd>German, English (C1)</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:josia.gisiger@ik.me">josia.gisiger@ik.me</a></dd></div>
+        <div><dt>From Feb 2027</dt><dd>Military service as a Rettungssoldat</dd></div>
+      </dl>
     </section>
 
-    <section id="experience" class="wrap section">
-      <h2>Experience</h2>
-      <ol class="timeline">
+    <section id="work" class="wrap block split">
+      <header>
+        <h2>Where I work</h2>
+        <p class="intro">I've been at Julius Baer since 2023, first as an apprentice and now as a system engineer.</p>
+      </header>
+      <ol class="rows">
         <li>
-          <span class="when">Aug 2026 – now</span>
+          <p class="when">Aug 2026 – today</p>
           <div>
-            <h3>System Engineer · Julius Baer</h3>
-            <p>Core Application Operation team, Zurich (hybrid). Standard workplace setup and support, plus evaluation and installation of non-standard software.</p>
+            <h3>System Engineer</h3>
+            <p class="where">Julius Baer, Core Application Operation · Zurich (hybrid)</p>
+            <p>
+              I support the standard workplace: operating system, base applications, Microsoft apps and services, Adobe and browsing.
+              I also evaluate and install software that isn't part of the standard setup.
+            </p>
           </div>
         </li>
         <li>
-          <span class="when">2023 – 2026</span>
+          <p class="when">Aug 2023 – Aug 2026</p>
           <div>
-            <h3>Apprenticeship ICT-Fachmann EFZ · Julius Baer</h3>
+            <h3>Apprenticeship as ICT-Fachmann EFZ</h3>
+            <p class="where">Julius Baer · Zurich</p>
             <p>Rotations through IT Service Desk, IT Onsite Support, Electronic Workplace, and IT Support Processes &amp; Analytics.</p>
-            <ul class="highlights">
-              <li><strong>Award: ICT Berufsabschluss im Rang 2026</strong>, Zürcher Lehrbetriebsverband ICT</li>
+            <ul class="honours">
+              <li><strong>Award: ICT Berufsabschluss im Rang 2026</strong> from the Zürcher Lehrbetriebsverband ICT</li>
               <li><strong>Final grade 5.3</strong> out of 6</li>
               <li>ITIL 4 Foundation, Splunk Search Expert and two Red Hat badges earned along the way</li>
             </ul>
@@ -67,370 +84,325 @@
       </ol>
     </section>
 
-    <section id="education" class="wrap section">
-      <h2>Education &amp; courses</h2>
-      <ol class="timeline">
-        <li>
-          <span class="when">2023 – 2026</span>
-          <div>
-            <h3>ICT-Fachmann EFZ · TBZ Technische Berufsschule Zürich</h3>
-            <p>
-              The Swiss federal VET diploma for ICT specialists. It covers user support, client and workplace management, networking and IT service management.
-              School runs in modules, for example 122 (scripting automation), 169 (container services), 346 (cloud solutions) and 437 (working in support).
-            </p>
-          </div>
-        </li>
-        <li>
-          <span class="when">2023 – 2026</span>
-          <div>
-            <h3>Inter-company courses · Zürcher Lehrbetriebsverband ICT</h3>
-            <p>
-              Hands-on courses that every ICT apprentice in Zurich attends alongside school and work. They focus on practical skills such as setting up
-              clients and networks.
-            </p>
-          </div>
-        </li>
-        <li>
-          <span class="when">2024 – 2025</span>
-          <div>
-            <h3>BankFIT · CYP</h3>
-            <p>
-              CYP is the Swiss banking industry's training centre for apprentices. BankFIT gives apprentices in non-commercial roles at a bank a grounding in
-              banking, corporate finance and securities law, so I understand the business my IT work supports.
-            </p>
-          </div>
-        </li>
-        <li>
-          <span class="when">Feb – Jul 2026</span>
-          <div>
-            <h3>Cloud-native Bootcamp · TBZ</h3>
-            <p>
-              <em>Vorkurs Cloud-native, DevOps und Container</em>, an extra course for third-year ICT apprentices. It starts with Git, Linux and SSH,
-              then covers modules 346 (cloud) and 169 (containers), which normally belong to the Informatiker/in EFZ Plattformentwicklung curriculum. Each module is assessed through hands-on competence checks that I documented
-              and then explained to the coach in technical interviews. I also earned the Red Hat RH104 and RH124 badges during the course.
-            </p>
-          </div>
-        </li>
-      </ol>
-    </section>
+    <section id="projects" class="wrap block">
+      <h2>Things I've built</h2>
 
-    <section id="projects" class="wrap section">
-      <h2>Projects</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="card-head">
-            <h3>Self-hosted Immich photo server</h3>
-            <span class="tag status">In progress</span>
+      <article class="feature">
+        <div class="feature-head">
+          <h3>Self-hosted Immich photo server</h3>
+          <span class="status">In progress</span>
+        </div>
+        <p>My own photo and video backup, a self-hosted alternative to Google Photos that I'm rebuilding as my bootcamp mini-project.</p>
+        <div class="feature-cols">
+          <div>
+            <h4>Today</h4>
+            <p>It runs on a Hetzner Cloud server that I set up by hand, on Immich v2.2, a full major version behind.</p>
           </div>
-          <p>
-            My own photo and video backup, a self-hosted alternative to Google Photos. It currently runs on a Hetzner Cloud server,
-            but it is on an old release (v2.2) and was set up by hand. I'm rebuilding it properly as my bootcamp mini-project.
-          </p>
-          <p class="plan-title">The plan</p>
-          <ul class="plan">
-            <li>Move to Swiss hosting at Infomaniak</li>
-            <li>Redeploy with Docker Compose, persistent volumes and, where it makes sense, cloud-init</li>
-            <li>Reverse proxy with TLS, and only the ports that are needed open</li>
-            <li>Backups of the database and library with an offsite copy, plus a real restore test</li>
-            <li>Upgrade to Immich v3, then watch container health, storage and updates</li>
-            <li>Later: face recognition and smart search, shared albums for family</li>
-          </ul>
-          <a class="link" href="https://immich.gisigeronline.ch" target="_blank" rel="noopener">immich.gisigeronline.ch →</a>
-        </article>
+          <div>
+            <h4>The plan</h4>
+            <ul class="plan">
+              <li>Move to Swiss hosting at Infomaniak</li>
+              <li>Rebuild with Docker Compose, persistent volumes and, where it makes sense, cloud-init</li>
+              <li>Reverse proxy with TLS, with only the necessary ports open</li>
+              <li>Backups of the database and library with an offsite copy, plus a real restore test</li>
+              <li>Upgrade to Immich v3, then keep an eye on container health, storage and updates</li>
+              <li>Later: face recognition, smart search and shared albums for the family</li>
+            </ul>
+          </div>
+        </div>
+        <a class="more" href="https://immich.gisigeronline.ch" target="_blank" rel="noopener">Open immich.gisigeronline.ch</a>
+      </article>
 
-        <article class="card">
-          <div class="card-head">
-            <h3>Cloud-native Bootcamp</h3>
-            <span class="tag">AWS · Docker</span>
-          </div>
+      <ul class="project-list">
+        <li>
+          <h3>Cloud-native Bootcamp</h3>
+          <p class="tech">AWS · Docker · GitLab</p>
           <p>
             Everything I built in the TBZ cloud-native course, done hands-on and documented in GitLab with two classmates.
-            On AWS: EC2 and S3, cloud-init for infrastructure as code, a custom VPC, load balancing with auto scaling, snapshots,
-            and a client VPN with certificate authentication. With containers: Docker and Podman, Compose, a five-node Docker Swarm,
-            and a Prometheus and Grafana monitoring stack with Trivy image scanning.
+            On AWS: EC2 and S3, cloud-init, a custom VPC, load balancing with auto scaling, snapshots, and a client VPN with certificate authentication.
+            With containers: Docker and Podman, Compose, a five-node Docker Swarm, and Prometheus and Grafana monitoring with Trivy image scans.
           </p>
-          <ul class="meta">
-            <li>AWS</li><li>Cloud-init</li><li>Docker Swarm</li><li>Prometheus &amp; Grafana</li>
-          </ul>
-          <a class="link" href="https://gitlab.com/jogi_gl/cloud-native-bootcamp" target="_blank" rel="noopener">View on GitLab →</a>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>PowerShell-ToolBox</h3>
-            <span class="tag">PowerShell</span>
-          </div>
+          <a class="more" href="https://gitlab.com/jogi_gl/cloud-native-bootcamp" target="_blank" rel="noopener">Read the documentation on GitLab</a>
+        </li>
+        <li>
+          <h3>PowerShell-ToolBox</h3>
+          <p class="tech">PowerShell · winget · JSON</p>
           <p>
-            A modular PowerShell script that sets up, maintains and tweaks a Windows client. It installs apps through
-            <code>winget</code> from a JSON config, cleans temp files and the recycle bin, applies system tweaks, and runs custom scripts.
+            A modular PowerShell script that sets up, maintains and tweaks a Windows client. It installs apps through <code>winget</code> from a JSON config,
+            cleans temp files and the recycle bin, applies system tweaks, and runs custom scripts.
             Built as the practical project (LB2) for module 122, <em>Abläufe mit einer Scriptsprache automatisieren</em>.
           </p>
-          <ul class="meta">
-            <li>winget</li><li>JSON config</li><li>Logging</li><li>Flowcharts</li>
-          </ul>
-          <a class="link" href="https://github.com/josiagisiger/PowerShell-ToolBox" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>PowerShell Learning Path</h3>
-            <span class="tag">PowerShell</span>
-          </div>
-          <p>
-            Ten standalone tools, ordered from basic to advanced: from printing system info, through file inventories,
-            safe copying with error logging, backups and a live health monitor, to a support-dump utility packaged as an <code>.exe</code> with <code>ps2exe</code>.
-          </p>
-          <ul class="meta">
-            <li>Pipelines</li><li>Error handling</li><li>Monitoring</li><li>ps2exe</li>
-          </ul>
-          <a class="link" href="https://github.com/josiagisiger/PowerShell-Learning" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>conveniat27 website</h3>
-            <span class="tag">TypeScript</span>
-          </div>
-          <p>
-            Contributing to the official website and app of conveniat27, the Swiss national YMCA/YWCA (Cevi) camp.
-            My current contribution extends the visit-day flow for children under six and for visitors travelling without the SBB day pass.
-          </p>
-          <ul class="meta">
-            <li>Open source</li><li>Payload CMS</li><li>Next.js</li>
-          </ul>
-          <a class="link" href="https://github.com/cevi/conveniat-webpage/pull/2915" target="_blank" rel="noopener">View pull request →</a>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>LuaCraft</h3>
-            <span class="tag">Lua</span>
-          </div>
-          <p>
-            A team project for module 437 where we wrote Lua programs for in-game computers and turtles in Minecraft.
-            I worked on the grid-mining turtle script.
-          </p>
-          <ul class="meta">
-            <li>Team project</li><li>Lua</li><li>Automation</li>
-          </ul>
-          <a class="link" href="https://github.com/NoctisNex/LuaCraft/pull/1" target="_blank" rel="noopener">View contribution →</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="certifications" class="wrap section">
-      <h2>Certifications</h2>
-      <ul class="certs">
-        <li>
-          <h3>Bildungsportfolio M169: Services mit Containern bereitstellen</h3>
-          <p class="issuer">ICT-Berufsbildung Schweiz · Jul 2026</p>
-          <p>
-            Module 169, completed in the Cloud-native Bootcamp. Docker and Podman on EC2, building images and pushing them to a registry,
-            Docker Compose, a high-availability Docker Swarm cluster, and monitoring and hardening with Prometheus, Grafana, Trivy and AppArmor.
-          </p>
-          <p>
-            Official competence: <em>"Stellt lokale Services mit Containern bereit und administriert diese."</em>
-            The module comes from the Informatiker/in EFZ Plattformentwicklung curriculum, so I took it on top of my own apprenticeship.
-          </p>
-          <a class="link" href="https://modulbaukasten.ch/Module/169_1_.pdf" target="_blank" rel="noopener">Module description (PDF) →</a>
+          <a class="more" href="https://github.com/josiagisiger/PowerShell-ToolBox" target="_blank" rel="noopener">View the code on GitHub</a>
         </li>
         <li>
-          <h3>Bildungsportfolio M346: Cloud-Lösungen konzipieren und realisieren</h3>
-          <p class="issuer">ICT-Berufsbildung Schweiz · May 2026</p>
+          <h3>conveniat27 website</h3>
+          <p class="tech">TypeScript · Next.js · Payload CMS</p>
           <p>
-            Module 346, completed in the Cloud-native Bootcamp. Cost and TCO analysis, comparing AWS, Azure and GCP, then building on AWS:
-            EC2, S3, EBS and EFS, cloud-init, VPC design, load balancing with auto scaling, backups with snapshots, and a client VPN with mutual certificate authentication.
+            I contribute to the official website and app of conveniat27, the Swiss national Cevi camp.
+            My current pull request extends the visit-day flow for children under six and for visitors travelling without the SBB day pass.
           </p>
-          <p>
-            Official competence: <em>"Beurteilt die Eignung von Cloud Services hinsichtlich der betrieblichen Anforderung. Entwickelt ein technisches Konzept und realisiert die gewählte Lösung."</em>
-            Part of the Informatiker/in EFZ Plattformentwicklung and Applikationsentwicklung curricula.
-          </p>
-          <a class="link" href="https://modulbaukasten.ch/Module/346_1_Cloud%20L%C3%B6sungen%20konzipieren%20und%20realisieren.pdf" target="_blank" rel="noopener">Module description (PDF) →</a>
+          <a class="more" href="https://github.com/cevi/conveniat-webpage/pull/2915" target="_blank" rel="noopener">View the pull request</a>
         </li>
         <li>
-          <h3>Red Hat System Administration I (RH124)</h3>
-          <p class="issuer">Red Hat · May 2026</p>
+          <h3>PowerShell learning path</h3>
+          <p class="tech">PowerShell · ps2exe</p>
           <p>
-            Core Linux administration on RHEL 9: the shell, files and permissions, users and groups, processes, systemd services,
-            SSH, logging, networking and software packages.
+            Ten standalone tools, from basic to advanced: system info, file inventories, safe copying with error logging, backups and a live health monitor,
+            up to a support-dump utility packaged as an <code>.exe</code> with <code>ps2exe</code>.
           </p>
-          <a class="link" href="https://www.credly.com/badges/715b0905-f86d-43d4-a1e0-97004b6f946d" target="_blank" rel="noopener">Show credential on Credly →</a>
+          <a class="more" href="https://github.com/josiagisiger/PowerShell-Learning" target="_blank" rel="noopener">View the code on GitHub</a>
         </li>
         <li>
-          <h3>Splunk Search Expert</h3>
-          <p class="issuer">Splunk · Apr 2026</p>
-          <p>
-            A Coursera specialization from Splunk Education on searching and analysing machine data with SPL: filtering, transforming
-            commands, field extraction, lookups and visualizations.
-          </p>
-          <a class="link" href="https://coursera.org/share/7d4f657e57d7493dfce54a68668a75f1" target="_blank" rel="noopener">Show credential on Coursera →</a>
-        </li>
-        <li>
-          <h3>Getting Started with Linux Fundamentals (RH104)</h3>
-          <p class="issuer">Red Hat · Mar 2026</p>
-          <p>
-            Red Hat's introduction to Linux: navigating the command line and file system, managing files, editing text, and the basics of users and permissions.
-          </p>
-          <a class="link" href="https://www.credly.com/badges/dc6c5690-0e70-49d1-bf1b-06f2c3ff720e" target="_blank" rel="noopener">Show credential on Credly →</a>
-        </li>
-        <li>
-          <h3>ITIL® 4 Foundation</h3>
-          <p class="issuer">PeopleCert · Feb 2025, valid until Feb 2028</p>
-          <p>
-            The industry framework for IT service management: the service value system and practices such as incident, problem
-            and change management. It was the background for my rotation in IT Support Processes &amp; Analytics.
-          </p>
-        </li>
-        <li>
-          <h3>Certificate in Advanced English (C1)</h3>
-          <p class="issuer">Cambridge · Feb 2022</p>
-          <p>
-            Cambridge English exam at CEFR level C1. It shows I can work confidently in English, from documentation to international teams.
-          </p>
+          <h3>LuaCraft</h3>
+          <p class="tech">Lua · team project</p>
+          <p>A team project for module 437 where we wrote Lua programs for in-game computers and turtles in Minecraft. I wrote the grid-mining turtle script.</p>
+          <a class="more" href="https://github.com/NoctisNex/LuaCraft/pull/1" target="_blank" rel="noopener">View my contribution</a>
         </li>
       </ul>
     </section>
 
-    <section id="skills" class="wrap section">
-      <h2>Skills</h2>
-      <div class="skills">
-        <div class="skill-group">
-          <h3>Workplace &amp; support</h3>
-          <ul class="chips">
-            <li>2nd line IT support</li><li>Windows 11</li><li>Microsoft apps &amp; services</li><li>Adobe applications</li><li>Software evaluation</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Linux &amp; cloud</h3>
-          <ul class="chips">
-            <li>Linux</li><li>Red Hat Enterprise Linux</li><li>AWS</li><li>Docker &amp; Docker Swarm</li><li>Podman</li><li>Cloud-init / IaC</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Operations</h3>
-          <ul class="chips">
-            <li>ITIL 4 / IT service management</li><li>Systems &amp; platform management</li><li>Networking</li><li>Splunk</li><li>Log analysis</li><li>Prometheus &amp; Grafana</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Scripting &amp; code</h3>
-          <ul class="chips">
-            <li>PowerShell</li><li>Python</li><li>TypeScript</li><li>Lua</li><li>Git, GitHub &amp; GitLab</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Languages</h3>
-          <ul class="chips">
-            <li>German</li><li>English (C1)</li>
-          </ul>
-        </div>
+    <section id="certificates" class="wrap block split">
+      <header>
+        <h2>Certificates I hold</h2>
+        <p class="intro">Open a certificate to see what it covers.</p>
+      </header>
+      <div class="certs">
+        <details>
+          <summary><span class="c-name">Bildungsportfolio M169: Services mit Containern bereitstellen</span><span class="c-meta">ICT-Berufsbildung Schweiz · Jul 2026</span></summary>
+          <div class="c-body">
+            <p>
+              Module 169, completed in the Cloud-native Bootcamp. Docker and Podman on EC2, building images and pushing them to a registry,
+              Docker Compose, a high-availability Docker Swarm cluster, and monitoring and hardening with Prometheus, Grafana, Trivy and AppArmor.
+            </p>
+            <p>
+              Official competence: <em>"Stellt lokale Services mit Containern bereit und administriert diese."</em>
+              The module comes from the Informatiker/in EFZ Plattformentwicklung curriculum, so I took it on top of my own apprenticeship.
+            </p>
+            <a class="more" href="https://modulbaukasten.ch/Module/169_1_.pdf" target="_blank" rel="noopener">Module description (PDF)</a>
+          </div>
+        </details>
+        <details>
+          <summary><span class="c-name">Bildungsportfolio M346: Cloud-Lösungen konzipieren und realisieren</span><span class="c-meta">ICT-Berufsbildung Schweiz · May 2026</span></summary>
+          <div class="c-body">
+            <p>
+              Module 346, completed in the Cloud-native Bootcamp. Cost and TCO analysis, comparing AWS, Azure and GCP, then building on AWS:
+              EC2, S3, EBS and EFS, cloud-init, VPC design, load balancing with auto scaling, backups with snapshots, and a client VPN with mutual certificate authentication.
+            </p>
+            <p>
+              Official competence: <em>"Beurteilt die Eignung von Cloud Services hinsichtlich der betrieblichen Anforderung. Entwickelt ein technisches Konzept und realisiert die gewählte Lösung."</em>
+              Part of the Informatiker/in EFZ Plattformentwicklung and Applikationsentwicklung curricula.
+            </p>
+            <a class="more" href="https://modulbaukasten.ch/Module/346_1_Cloud%20L%C3%B6sungen%20konzipieren%20und%20realisieren.pdf" target="_blank" rel="noopener">Module description (PDF)</a>
+          </div>
+        </details>
+        <details>
+          <summary><span class="c-name">Red Hat System Administration I (RH124)</span><span class="c-meta">Red Hat · May 2026</span></summary>
+          <div class="c-body">
+            <p>Core Linux administration on RHEL 9: the shell, files and permissions, users and groups, processes, systemd services, SSH, logging, networking and software packages.</p>
+            <a class="more" href="https://www.credly.com/badges/715b0905-f86d-43d4-a1e0-97004b6f946d" target="_blank" rel="noopener">Show the credential on Credly</a>
+          </div>
+        </details>
+        <details>
+          <summary><span class="c-name">Splunk Search Expert</span><span class="c-meta">Splunk · Apr 2026</span></summary>
+          <div class="c-body">
+            <p>A Coursera specialization from Splunk Education on searching and analysing machine data with SPL: filtering, transforming commands, field extraction, lookups and visualizations.</p>
+            <a class="more" href="https://coursera.org/share/7d4f657e57d7493dfce54a68668a75f1" target="_blank" rel="noopener">Show the credential on Coursera</a>
+          </div>
+        </details>
+        <details>
+          <summary><span class="c-name">Getting Started with Linux Fundamentals (RH104)</span><span class="c-meta">Red Hat · Mar 2026</span></summary>
+          <div class="c-body">
+            <p>Red Hat's introduction to Linux: navigating the command line and file system, managing files, editing text, and the basics of users and permissions.</p>
+            <a class="more" href="https://www.credly.com/badges/dc6c5690-0e70-49d1-bf1b-06f2c3ff720e" target="_blank" rel="noopener">Show the credential on Credly</a>
+          </div>
+        </details>
+        <details>
+          <summary><span class="c-name">ITIL® 4 Foundation</span><span class="c-meta">PeopleCert · Feb 2025, valid until Feb 2028</span></summary>
+          <div class="c-body">
+            <p>
+              The industry framework for IT service management: the service value system and practices such as incident, problem and change management.
+              It was the background for my rotation in IT Support Processes &amp; Analytics.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="c-name">Certificate in Advanced English (C1)</span><span class="c-meta">Cambridge · Feb 2022</span></summary>
+          <div class="c-body">
+            <p>Cambridge English exam at CEFR level C1. It shows I can work confidently in English, from documentation to international teams.</p>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section id="achievements" class="wrap section">
-      <h2>Achievements</h2>
-      <ol class="timeline">
+    <section id="schools" class="wrap block split">
+      <header>
+        <h2>Schools and courses</h2>
+        <p class="intro">The training behind my apprenticeship and certificates.</p>
+      </header>
+      <ol class="rows">
         <li>
-          <span class="when">Nov 2026</span>
+          <p class="when">2023 – 2026</p>
           <div>
-            <h3>Open-source contribution to conveniat27</h3>
-            <p>Opened a feature pull request on the website of the Swiss national Cevi camp.</p>
+            <h3>ICT-Fachmann EFZ</h3>
+            <p class="where">TBZ Technische Berufsschule Zürich</p>
+            <p>
+              The Swiss federal diploma for ICT specialists, covering user support, workplace management, networking and IT service management.
+              Inter-company courses at the Zürcher Lehrbetriebsverband ICT.
+            </p>
           </div>
         </li>
         <li>
-          <span class="when">Aug 2026</span>
+          <p class="when">Feb – Jul 2026</p>
           <div>
-            <h3>From apprentice to System Engineer</h3>
-            <p>Joined the Core Application Operation team at Julius Baer right after my apprenticeship.</p>
+            <h3>Cloud-native Bootcamp</h3>
+            <p class="where">TBZ Technische Berufsschule Zürich</p>
+            <p>
+              <em>Vorkurs Cloud-native, DevOps und Container</em>: Git, Linux and SSH first, then modules 346 (cloud) and 169 (containers) from the
+              Informatiker/in EFZ Plattformentwicklung curriculum. Each module was assessed with hands-on competence checks that I documented and explained to the coach.
+            </p>
           </div>
         </li>
         <li>
-          <span class="when">Jul 2026</span>
+          <p class="when">2024 – 2025</p>
           <div>
-            <h3>Completed the TBZ Cloud-native Bootcamp</h3>
-            <p>Two Red Hat badges and two Bildungsportfolio certificates in containers and cloud.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">Apr 2026</span>
-          <div>
-            <h3>Splunk Search Expert specialization</h3>
-            <p>Completed the full Splunk Education course series on Coursera.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">Dec 2025</span>
-          <div>
-            <h3>Module 122 practical project</h3>
-            <p>Designed, built and documented PowerShell-ToolBox from milestones through testing.</p>
+            <h3>BankFIT</h3>
+            <p class="where">CYP</p>
+            <p>
+              CYP is the Swiss banking industry's training centre. BankFIT teaches banking, corporate finance and securities law to apprentices in
+              non-commercial roles, so I understand the business my IT work supports.
+            </p>
           </div>
         </li>
       </ol>
     </section>
 
-    <section id="volunteering" class="wrap section">
-      <h2>Volunteering</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="card-head">
-            <h3>Leader · Cevi Schweiz</h3>
-            <span class="tag">since 2017</span>
-          </div>
-          <p>
-            Group and camp leader, qualified as a J+S camp leader for camp sports and trekking (Jugend+Sport, 2025).
-            I run our booth at the Chilbi Oberrieden, help manage our buildings and equipment, and teach on courses for Cevi Region Zürich.
-          </p>
-        </article>
-        <article class="card">
-          <div class="card-head">
-            <h3>Firefighter · Feuerwehr Thalwil-Oberrieden</h3>
-            <span class="tag">since 2023</span>
-          </div>
-          <p>Volunteer firefighter in the local fire brigade.</p>
-        </article>
+    <section id="skills" class="wrap block">
+      <h2>What I work with</h2>
+      <div class="skills">
+        <div>
+          <h3>Workplace &amp; support</h3>
+          <ul>
+            <li>2nd line IT support</li>
+            <li>Windows 11</li>
+            <li>Microsoft apps &amp; services</li>
+            <li>Adobe applications</li>
+            <li>Software evaluation &amp; installation</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Linux &amp; cloud</h3>
+          <ul>
+            <li>Red Hat Enterprise Linux</li>
+            <li>AWS (EC2, S3, VPC)</li>
+            <li>Docker &amp; Docker Swarm</li>
+            <li>Podman</li>
+            <li>Cloud-init / infrastructure as code</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Operations</h3>
+          <ul>
+            <li>ITIL 4 service management</li>
+            <li>Systems &amp; platform management</li>
+            <li>Networking</li>
+            <li>Splunk &amp; log analysis</li>
+            <li>Prometheus &amp; Grafana</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Scripting &amp; code</h3>
+          <ul>
+            <li>PowerShell</li>
+            <li>Python</li>
+            <li>TypeScript</li>
+            <li>Lua</li>
+            <li>Git, GitHub &amp; GitLab</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section id="next" class="wrap section">
-      <h2>What's next</h2>
-      <ol class="timeline">
+    <section id="milestones" class="wrap block">
+      <h2>Recent milestones</h2>
+      <ol class="milestones">
+        <li><span class="when">Nov 2026</span>Opened a feature pull request for the website of conveniat27, the Swiss national Cevi camp.</li>
+        <li><span class="when">Aug 2026</span>Moved from apprentice to System Engineer at Julius Baer.</li>
+        <li><span class="when">Jul 2026</span>Finished the TBZ Cloud-native Bootcamp with two module certificates and two Red Hat badges.</li>
+        <li><span class="when">Apr 2026</span>Completed the Splunk Search Expert specialization.</li>
+        <li><span class="when">Dec 2025</span>Built and documented PowerShell-ToolBox for module 122.</li>
+      </ol>
+    </section>
+
+    <section id="outside" class="wrap block">
+      <h2>Outside work</h2>
+      <div class="outside">
+        <div>
+          <h3>Leader at Cevi Schweiz</h3>
+          <p class="where">Since 2017</p>
+          <p>
+            Group and camp leader with the J+S camp leader qualification for camp sports and trekking.
+            I also run our booth at the Chilbi Oberrieden, help manage our buildings and equipment, and teach on courses for Cevi Region Zürich.
+          </p>
+        </div>
+        <div>
+          <h3>Firefighter at Feuerwehr Thalwil-Oberrieden</h3>
+          <p class="where">Since 2023</p>
+          <p>Volunteer firefighter in the local fire brigade.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans" class="wrap block split">
+      <header>
+        <h2>Plans for 2027 and beyond</h2>
+      </header>
+      <ol class="rows">
         <li>
-          <span class="when">Feb – Nov 2027</span>
+          <p class="when">Feb – Nov 2027</p>
           <div>
-            <h3>Military service · Rettungssoldat</h3>
+            <h3>Military service as a Rettungssoldat</h3>
+            <p class="where">Wangen an der Aare</p>
             <p>
-              I'll do my recruit school (RS) as a rescue soldier with the Swiss Army's rescue troops, who support civil authorities with
-              disaster relief and rescue operations. I'm serving as a <em>Durchdiener</em>, which means doing my entire service in one go
-              instead of returning for refresher courses every year.
+              I'll do my recruit school (RS) as a rescue soldier in Wangen an der Aare, where all of the Swiss Army's rescue troops are trained.
+              The rescue troops support civil authorities with disaster relief and rescue operations.
+              As a <em>Durchdiener</em> I'll complete my whole service in one block, probably until November 2027, instead of returning for refresher courses every year.
             </p>
           </div>
         </li>
         <li>
-          <span class="when">Later</span>
+          <p class="when">Later</p>
           <div>
-            <h3>Further education (options I'm considering)</h3>
-            <p>Nothing decided yet. These are the programmes I find interesting:</p>
+            <h3>Further education</h3>
+            <p class="where">Not decided yet</p>
+            <p>Two programmes I'm interested in:</p>
             <ul class="plan">
-              <li><strong>Dipl. Informatiker/in HF, Cloud-native Engineer</strong> at TBZ, building on the bootcamp</li>
-              <li><strong>Dipl. Informatiker/in HF Plattformentwicklung</strong> with a focus on cyber security at ipso! Bildung</li>
+              <li>Dipl. Informatiker/in HF, Cloud-native Engineer at TBZ, building on the bootcamp</li>
+              <li>Dipl. Informatiker/in HF Plattformentwicklung with a focus on cyber security at ipso! Bildung</li>
             </ul>
           </div>
         </li>
       </ol>
     </section>
 
-    <section id="contact" class="wrap section contact">
-      <h2>Get in touch</h2>
-      <p>The easiest way to reach me is through LinkedIn.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://www.linkedin.com/in/josia-gisiger/" target="_blank" rel="noopener">Message me on LinkedIn</a>
-        <a class="btn" href="https://github.com/josiagisiger" target="_blank" rel="noopener">github.com/josiagisiger</a>
-      </div>
+    <section id="contact" class="wrap block contact">
+      <h2>Write to me</h2>
+      <p class="big">The best way to reach me is by email.</p>
+      <p class="hero-links">
+        <a href="mailto:josia.gisiger@ik.me">Write to josia.gisiger@ik.me</a>
+        <a href="https://www.linkedin.com/in/josia-gisiger/" target="_blank" rel="noopener">Send me a message on LinkedIn</a>
+      </p>
     </section>
   </main>
 
   <footer class="wrap footer">
-    <p>© 2026 Josia Gisiger</p>
+    <p>© 2026 Josia Gisiger · <a href="https://github.com/josiagisiger" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/josia-gisiger/" target="_blank" rel="noopener">LinkedIn</a></p>
   </footer>
+
+  <script>
+    // Keep the current section when switching language
+    document.querySelectorAll('.lang a').forEach(function (a) {
+      a.addEventListener('click', function () { a.hash = location.hash; });
+    });
+  </script>
 </body>
 </html>
