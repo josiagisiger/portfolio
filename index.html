@@ -119,6 +119,27 @@
       <div class="grid">
         <article class="card">
           <div class="card-head">
+            <h3>Self-hosted Immich photo server</h3>
+            <span class="tag status">In progress</span>
+          </div>
+          <p>
+            My own photo and video backup, a self-hosted alternative to Google Photos. It currently runs on a Hetzner Cloud server,
+            but it is on an old release (v2.2) and was set up by hand. I'm rebuilding it properly as my bootcamp mini-project.
+          </p>
+          <p class="plan-title">The plan</p>
+          <ul class="plan">
+            <li>Move to Swiss hosting at Infomaniak</li>
+            <li>Redeploy with Docker Compose, persistent volumes and, where it makes sense, cloud-init</li>
+            <li>Reverse proxy with TLS, and only the ports that are needed open</li>
+            <li>Backups of the database and library with an offsite copy, plus a real restore test</li>
+            <li>Upgrade to Immich v3, then watch container health, storage and updates</li>
+            <li>Later: face recognition and smart search, shared albums for family</li>
+          </ul>
+          <a class="link" href="https://immich.gisigeronline.ch" target="_blank" rel="noopener">immich.gisigeronline.ch →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
             <h3>Cloud-native Bootcamp</h3>
             <span class="tag">AWS · Docker</span>
           </div>
@@ -368,6 +389,34 @@
           <p>Volunteer firefighter in the local fire brigade.</p>
         </article>
       </div>
+    </section>
+
+    <section id="next" class="wrap section">
+      <h2>What's next</h2>
+      <ol class="timeline">
+        <li>
+          <span class="when">Feb – Nov 2027</span>
+          <div>
+            <h3>Military service · Rettungssoldat</h3>
+            <p>
+              I'll do my recruit school (RS) as a rescue soldier with the Swiss Army's rescue troops, who support civil authorities with
+              disaster relief and rescue operations. I'm serving as a <em>Durchdiener</em>, which means doing my entire service in one go
+              instead of returning for refresher courses every year.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Later</span>
+          <div>
+            <h3>Further education (options I'm considering)</h3>
+            <p>Nothing decided yet. These are the programmes I find interesting:</p>
+            <ul class="plan">
+              <li><strong>Dipl. Informatiker/in HF, Cloud-native Engineer</strong> at TBZ, building on the bootcamp</li>
+              <li><strong>Dipl. Informatiker/in HF Plattformentwicklung</strong> with a focus on cyber security at ipso! Bildung</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section id="contact" class="wrap section contact">
