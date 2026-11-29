@@ -265,7 +265,8 @@ h3 { font-size: 1.05rem; margin: 0; }
   padding: 20px;
 }
 .certs h3 { font-size: 0.98rem; }
-.certs p { margin: 4px 0 12px; color: var(--muted); font-size: 0.9rem; }
+.certs p { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
+.certs .issuer { margin: 4px 0 10px; color: var(--accent-text); font-size: 0.85rem; font-weight: 500; }
 
 /* Contact & footer */
 .contact p { color: var(--muted); margin: -8px 0 24px; }
