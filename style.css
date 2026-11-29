@@ -276,7 +276,7 @@ h3 { font-size: 1.05rem; margin: 0; }
 }
 
 @media (max-width: 560px) {
-  .nav nav { gap: 14px; }
+  .nav nav { gap: 12px; overflow-x: auto; }
   .nav nav a { font-size: 0.8rem; }
   .hero { padding-top: 56px; }
   .timeline li { grid-template-columns: 1fr; gap: 2px; }
