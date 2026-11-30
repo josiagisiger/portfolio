@@ -10,3 +10,5 @@ Personal website of Josia Gisiger, hosted with GitHub Pages:
 Plain HTML and CSS, no build step. `index.html` is the English page and `de/index.html` the German one; both share `style.css`.
 Each project has its own page: `projects/<name>/index.html` in English and `de/projekte/<name>/index.html` in German.
 Keep both languages in sync when changing content, bump the `?v=` on the `style.css` links after changing the CSS, and push to `main` to update the site.
+
+Icons are from [Tabler Icons](https://tabler.io/icons) (MIT License), bundled as a sprite in `assets/icons.svg`.

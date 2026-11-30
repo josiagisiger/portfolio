@@ -79,6 +79,19 @@ code {
   border-radius: 3px;
 }
 
+/* Line icons (Tabler) from assets/icons.svg */
+.icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.2em;
+}
+
 .wrap {
   max-width: 1040px;
   margin: 0 auto;
@@ -170,9 +183,12 @@ code {
 .more {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: 44px;
   font-weight: 500;
 }
+.more .icon { transition: transform 0.15s ease; }
+.more:hover .icon { transform: translateX(3px); }
 .glance {
   margin: 0;
   border-top: 2px solid var(--rule);
@@ -250,8 +266,10 @@ code {
 
 /* Category tags */
 .tag {
-  display: inline-block;
-  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 9px 0 7px;
   border-radius: 999px;
   background: var(--c-bg);
   color: var(--c);
@@ -260,6 +278,7 @@ code {
   line-height: 1.7;
   white-space: nowrap;
 }
+.tag .icon { width: 14px; height: 14px; stroke-width: 2; }
 .tag-work { --c: var(--work); --c-bg: var(--work-bg); }
 .tag-school { --c: var(--school); --c-bg: var(--school-bg); }
 .tag-free { --c: var(--free); --c-bg: var(--free-bg); }
@@ -280,8 +299,8 @@ code {
 }
 
 /* Projects, grouped by school and free time */
-.group-school { --c: var(--school); --c-line: var(--school-line); }
-.group-free { --c: var(--free); --c-line: var(--free-line); }
+.group-school { --c: var(--school); --c-bg: var(--school-bg); --c-line: var(--school-line); }
+.group-free { --c: var(--free); --c-bg: var(--free-bg); --c-line: var(--free-line); }
 .group { margin-top: 36px; }
 .group + .group { margin-top: 56px; }
 .group-head {
@@ -291,13 +310,20 @@ code {
   font-size: 1.35rem;
   margin-bottom: 4px;
 }
-.group-head::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--c);
+.group-head .icon { color: var(--c); width: 24px; height: 24px; }
+
+/* Icon tile in the group's colours */
+.p-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--c-bg);
+  color: var(--c);
 }
+.p-icon .icon { width: 22px; height: 22px; }
 
 .project-list {
   list-style: none;
@@ -314,8 +340,9 @@ code {
 .p-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 6px;
 }
 .p-head h4 {
   font-family: "Source Serif 4", Georgia, serif;
@@ -363,7 +390,15 @@ code {
   gap: 32px;
   margin-top: 24px;
 }
+.skills h3,
+.outside h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 .skills h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.skills h3 .icon,
+.outside h3 .icon { color: var(--accent); width: 20px; height: 20px; }
 .skills ul {
   list-style: none;
   margin: 0;
@@ -438,6 +473,7 @@ code {
 .back {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: 44px;
   margin-top: 28px;
   font-weight: 500;
@@ -450,9 +486,16 @@ code {
   padding-top: 32px;
   padding-bottom: 56px;
 }
+.page-kind {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.page-kind .p-icon { width: 52px; height: 52px; border-radius: 13px; }
+.page-kind .p-icon .icon { width: 28px; height: 28px; }
 .page-head h1 {
   font-size: clamp(2.2rem, 5.5vw, 3.4rem);
-  margin-top: 14px;
+  margin-top: 18px;
 }
 .page-head .subtitle { max-width: 40ch; margin-bottom: 0; }
 .page-body .split { padding-top: 56px; }
@@ -484,6 +527,7 @@ code {
 .next a {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   min-height: 44px;
   font-family: "Source Serif 4", Georgia, serif;
   font-size: 1.3rem;
