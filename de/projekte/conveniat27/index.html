@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../../style.css?v=6">
+  <link rel="stylesheet" href="../../../style.css?v=7">
 </head>
 <body>
   <header class="site-head">
@@ -36,8 +36,8 @@
     <a class="back" href="../../#projects"><svg class="icon" aria-hidden="true"><use href="../../../assets/icons.svg#arrow-left"/></svg>Alle Projekte</a>
     <header class="page-head">
       <div>
-        <div class="page-kind"><span class="p-icon"><svg class="icon" aria-hidden="true"><use href="../../../assets/icons.svg#tent"/></svg></span><span class="tag tag-free"><svg class="icon" aria-hidden="true"><use href="../../../assets/icons.svg#home"/></svg>Freizeitprojekt</span></div>
-        <h1>Website und App des conveniat27</h1>
+        <div class="page-kind"><span class="p-icon" style="view-transition-name: icon-conveniat27"><svg class="icon" aria-hidden="true"><use href="../../../assets/icons.svg#tent"/></svg></span><span class="tag tag-free"><svg class="icon" aria-hidden="true"><use href="../../../assets/icons.svg#home"/></svg>Freizeitprojekt</span></div>
+        <h1 style="view-transition-name: title-conveniat27">Website und App des conveniat27</h1>
         <p class="subtitle">Das nationale Cevi-Lager im Sommer 2027. Seit März 2024 bin ich im Projektteam, verantwortlich für die Stabsstelle Admin, und arbeite an der offiziellen Website und App mit.</p>
       </div>
       <dl class="glance">
@@ -89,6 +89,7 @@
             <li>Die <a href="https://conveniat27.ch/lager-historie" target="_blank" rel="noopener">Lagerhistorie</a> und der <a href="https://conveniat27.ch/zeitstrahl" target="_blank" rel="noopener">Zeitstrahl</a></li>
             <li>Die <a href="https://conveniat27.ch/externe-verbaende" target="_blank" rel="noopener">Anmeldung für externe Jugendverbände</a></li>
             <li>Die <a href="https://conveniat27.ch/offene-stellen" target="_blank" rel="noopener">offenen Stellen</a> im Projektteam</li>
+            <li>Die Casting Calls für die Rollen der Lagerstory, mit Anmeldeformular (nicht mehr online)</li>
           </ul>
           <p>
             Ausserdem halte ich Seiten wie die Ressortvorstellung aktuell, und im November 2026 kam mein erster eigener Code-Beitrag auf GitHub dazu.
@@ -116,11 +117,6 @@
     <p>© 2026 Josia Gisiger · <a href="https://github.com/josiagisiger" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/josia-gisiger/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/josiagisiger/portfolio" target="_blank" rel="noopener">Quellcode</a></p>
   </footer>
 
-  <script>
-    // Beim Sprachwechsel im gleichen Abschnitt bleiben
-    document.querySelectorAll('.lang a').forEach(function (a) {
-      a.addEventListener('click', function () { a.hash = location.hash; });
-    });
-  </script>
+  <script src="../../../assets/site.js"></script>
 </body>
 </html>

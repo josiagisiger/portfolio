@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../style.css?v=6">
+  <link rel="stylesheet" href="../../style.css?v=7">
 </head>
 <body>
   <header class="site-head">
@@ -36,8 +36,8 @@
     <a class="back" href="../../#projects"><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#arrow-left"/></svg>All projects</a>
     <header class="page-head">
       <div>
-        <div class="page-kind"><span class="p-icon"><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#brand-git"/></svg></span><span class="tag tag-free"><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#home"/></svg>Free-time project</span></div>
-        <h1>Moving my code to GitLab or Codeberg</h1>
+        <div class="page-kind"><span class="p-icon" style="view-transition-name: icon-code-move"><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#brand-git"/></svg></span><span class="tag tag-free"><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#home"/></svg>Free-time project</span></div>
+        <h1 style="view-transition-name: title-code-move">Moving my code to GitLab or Codeberg</h1>
         <p class="subtitle">My private code is on GitHub today. I'm evaluating a move to GitLab or Codeberg, and the project is still in the planning phase.</p>
       </div>
       <dl class="glance">
@@ -132,11 +132,6 @@
     <p>© 2026 Josia Gisiger · <a href="https://github.com/josiagisiger" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/josia-gisiger/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/josiagisiger/portfolio" target="_blank" rel="noopener">Source code</a></p>
   </footer>
 
-  <script>
-    // Keep the current section when switching language
-    document.querySelectorAll('.lang a').forEach(function (a) {
-      a.addEventListener('click', function () { a.hash = location.hash; });
-    });
-  </script>
+  <script src="../../assets/site.js"></script>
 </body>
 </html>

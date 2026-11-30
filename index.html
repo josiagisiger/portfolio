@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header class="site-head">
@@ -38,8 +38,8 @@
         <h1>Josia Gisiger</h1>
         <p class="subtitle">System engineer at Julius Baer in Zurich, looking after the bank's standard workplace.</p>
         <p class="hero-links">
-          <a href="mailto:josia.gisiger@ik.me"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>Email me</a>
-          <a href="https://github.com/josiagisiger" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#brand-github"/></svg>See my code on GitHub</a>
+          <a class="btn btn-primary" href="mailto:josia.gisiger@ik.me"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>Email me</a>
+          <a class="btn btn-ghost" href="https://github.com/josiagisiger" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#brand-github"/></svg>See my code on GitHub</a>
         </p>
       </div>
       <dl class="glance">
@@ -93,9 +93,20 @@
         <h3 class="group-head"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#school"/></svg>At school</h3>
         <ul class="project-list">
           <li>
-            <div class="p-head"><span class="p-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cloud-computing"/></svg></span><h4>Cloud-native Bootcamp</h4></div>
+            <div class="p-head"><span class="p-icon" style="view-transition-name: icon-cloud-native-bootcamp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cloud-computing"/></svg></span><h4 style="view-transition-name: title-cloud-native-bootcamp">Cloud-native Bootcamp</h4></div>
             <p class="tech">AWS · Docker · GitLab · Feb – Jul 2026</p>
             <p>An extra course at TBZ on cloud and containers. With two classmates I built and documented everything from load balancing on AWS to a five-node Docker Swarm with monitoring.</p>
+            <details class="peek">
+              <summary>Quick look<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg></summary>
+              <div class="peek-body">
+                <ul class="plan">
+                  <li>AWS: VPC, load balancer with auto scaling, client VPN</li>
+                  <li>Containers: Docker Compose and a five-node Docker Swarm</li>
+                  <li>Monitoring and security: Prometheus, Grafana, Trivy</li>
+                  <li>Certificates for modules 346 and 169</li>
+                </ul>
+              </div>
+            </details>
             <a class="more" href="projects/cloud-native-bootcamp/">Read the project page<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
           </li>
         </ul>
@@ -105,26 +116,65 @@
         <h3 class="group-head"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#home"/></svg>In my free time</h3>
         <ul class="project-list">
           <li>
-            <div class="p-head"><span class="p-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photo"/></svg></span><h4>Self-hosted Immich photo server</h4><span class="status">In progress</span></div>
+            <div class="p-head"><span class="p-icon" style="view-transition-name: icon-immich"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#photo"/></svg></span><h4 style="view-transition-name: title-immich">Self-hosted Immich photo server</h4><span class="status">In progress</span></div>
             <p class="tech">Docker Compose · Linux · cloud hosting</p>
             <p>My own photo and video backup, a self-hosted alternative to Google Photos. It runs today, but on an outdated version, so I'm rebuilding it properly.</p>
+            <details class="peek">
+              <summary>Quick look<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg></summary>
+              <div class="peek-body">
+                <ul class="plan">
+                  <li>Today: Hetzner Cloud, Immich v2.2</li>
+                  <li>Next: Swiss hosting at Infomaniak, Docker Compose, TLS</li>
+                  <li>Backups with an offsite copy and a real restore test</li>
+                </ul>
+              </div>
+            </details>
             <a class="more" href="projects/immich/">Read the project page<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
           </li>
           <li>
-            <div class="p-head"><span class="p-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tent"/></svg></span><h4>conveniat27 website and app</h4><span class="status">Ongoing</span></div>
+            <div class="p-head"><span class="p-icon" style="view-transition-name: icon-conveniat27"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tent"/></svg></span><h4 style="view-transition-name: title-conveniat27">conveniat27 website and app</h4><span class="status">Ongoing</span></div>
             <p class="tech">Payload CMS · Next.js · TypeScript</p>
             <p>The official website and app of conveniat27, the national Cevi camp in summer 2027. I've been on the project team since March 2024, where I'm responsible for the Stabsstelle Admin, and I build and maintain pages of the site in its CMS.</p>
+            <details class="peek">
+              <summary>Quick look<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg></summary>
+              <div class="peek-body">
+                <ul class="plan">
+                  <li>On the project team since March 2024, Stabsstelle Admin</li>
+                  <li>Pages built in Payload CMS, from the imprint to the casting calls</li>
+                  <li>First code contribution in November 2026</li>
+                </ul>
+              </div>
+            </details>
             <a class="more" href="projects/conveniat27/">Read the project page<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
           </li>
           <li id="dotfiles">
             <div class="p-head"><span class="p-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#terminal-2"/></svg></span><h4>My own dotfiles for CachyOS</h4><span class="status later">Planned</span></div>
             <p class="tech">Linux · Hyprland · Git</p>
             <p>My desktop is still based on the HyDE dotfiles. Next I want to build my own configuration and publish it in a public repository on GitHub.</p>
+            <details class="peek">
+              <summary>Quick look<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg></summary>
+              <div class="peek-body">
+                <ul class="plan">
+                  <li>Today: Hyprland with the HyDE dotfiles</li>
+                  <li>Goal: my own configuration in a public GitHub repository</li>
+                </ul>
+              </div>
+            </details>
           </li>
           <li>
-            <div class="p-head"><span class="p-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#brand-git"/></svg></span><h4>Moving my code to GitLab or Codeberg</h4><span class="status later">Planning</span></div>
+            <div class="p-head"><span class="p-icon" style="view-transition-name: icon-code-move"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#brand-git"/></svg></span><h4 style="view-transition-name: title-code-move">Moving my code to GitLab or Codeberg</h4><span class="status later">Planning</span></div>
             <p class="tech">Git · GitLab · Codeberg</p>
             <p>My private code is on GitHub today. I'm evaluating a move to GitLab or Codeberg and comparing how each one handles private repositories, CI and migration.</p>
+            <details class="peek">
+              <summary>Quick look<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg></summary>
+              <div class="peek-body">
+                <ul class="plan">
+                  <li>GitLab: private repos on the free tier, 400 CI minutes a month</li>
+                  <li>Codeberg: non-profit in Berlin, private repos only for small things</li>
+                  <li>Status: comparing, nothing moved yet</li>
+                </ul>
+              </div>
+            </details>
             <a class="more" href="projects/code-move/">Read the project page<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
           </li>
         </ul>
@@ -148,6 +198,7 @@
       <header>
         <h2>Certificates I hold</h2>
         <p class="intro">Open a certificate to see what it covers.</p>
+        <p class="certs-actions"><button type="button" class="btn btn-ghost btn-small" data-toggle-all data-open="Open all" data-close="Close all" hidden>Open all</button></p>
       </header>
       <div class="certs">
         <details>
@@ -330,6 +381,14 @@
         <p class="intro">What's coming up, and what happened at work, at school and in my free time.</p>
       </header>
       <div>
+        <div class="filters" role="group" aria-label="Filter the timeline" hidden>
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip tag-work" data-filter="work" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase"/></svg>Work</button>
+          <button type="button" class="chip tag-school" data-filter="school" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#school"/></svg>School</button>
+          <button type="button" class="chip tag-free" data-filter="free" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#home"/></svg>Free time</button>
+          <button type="button" class="chip tag-mil" data-filter="mil" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"/></svg>Military</button>
+        </div>
+
         <h3 class="tl-label">Coming up</h3>
         <ol class="rows timeline">
           <li>
@@ -376,8 +435,8 @@
       <h2>Write to me</h2>
       <p class="big">The best way to reach me is by email.</p>
       <p class="hero-links">
-        <a href="mailto:josia.gisiger@ik.me"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>Write to josia.gisiger@ik.me</a>
-        <a href="https://www.linkedin.com/in/josia-gisiger/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#brand-linkedin"/></svg>Send me a message on LinkedIn</a>
+        <a class="btn btn-primary" href="mailto:josia.gisiger@ik.me"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>Write to josia.gisiger@ik.me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/josia-gisiger/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#brand-linkedin"/></svg>Send me a message on LinkedIn</a>
       </p>
     </section>
   </main>
@@ -386,18 +445,6 @@
     <p>© 2026 Josia Gisiger · <a href="https://github.com/josiagisiger" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/josia-gisiger/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/josiagisiger/portfolio" target="_blank" rel="noopener">Source code</a></p>
   </footer>
 
-  <script>
-    // Age from date of birth
-    document.querySelectorAll('[data-born]').forEach(function (el) {
-      var b = new Date(el.dataset.born), n = new Date();
-      var age = n.getFullYear() - b.getFullYear();
-      if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) age--;
-      el.textContent = age;
-    });
-    // Keep the current section when switching language
-    document.querySelectorAll('.lang a').forEach(function (a) {
-      a.addEventListener('click', function () { a.hash = location.hash; });
-    });
-  </script>
+  <script src="assets/site.js"></script>
 </body>
 </html>
