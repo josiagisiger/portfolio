@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=4">
 </head>
 <body>
   <header class="site-head">
@@ -22,7 +22,7 @@
         <a href="#work">Arbeit</a>
         <a href="#projects">Projekte</a>
         <a href="#certificates">Zertifikate</a>
-        <a href="#setup">Setup</a>
+        <a href="#timeline">Zeitleiste</a>
         <a href="#contact">Kontakt</a>
       </nav>
       <div class="lang" aria-label="Sprache">
@@ -48,7 +48,6 @@
         <div><dt>Alter</dt><dd><span data-born="2004-11-24">22</span></dd></div>
         <div><dt>Wohnort</dt><dd>Oberrieden ZH</dd></div>
         <div><dt>Sprachen</dt><dd>Deutsch, Englisch (C1)</dd></div>
-        <div><dt>System</dt><dd>CachyOS mit Hyprland (HyDE)</dd></div>
         <div><dt>E-Mail</dt><dd><a href="mailto:josia.gisiger@ik.me">josia.gisiger@ik.me</a></dd></div>
         <div><dt>Ab Feb. 2027</dt><dd>Militärdienst als Rettungssoldat</dd></div>
       </dl>
@@ -88,102 +87,67 @@
     </section>
 
     <section id="projects" class="wrap block">
-      <h2>Was ich gebaut habe</h2>
+      <h2>Projekte</h2>
 
-      <article class="feature">
-        <div class="feature-head">
-          <h3>Selbst gehosteter Immich-Fotoserver</h3>
-          <span class="status">In Arbeit</span>
-        </div>
-        <p>Mein eigenes Foto- und Video-Backup als selbst gehostete Alternative zu Google Fotos, das ich als Mini-Projekt des Bootcamps neu aufbaue.</p>
-        <div class="feature-cols">
-          <div>
-            <h4>Heute</h4>
-            <p>Er läuft auf einem Hetzner-Cloud-Server, den ich von Hand eingerichtet habe, mit Immich v2.2, also eine ganze Hauptversion im Rückstand.</p>
-          </div>
-          <div>
-            <h4>Der Plan</h4>
-            <ul class="plan">
-              <li>Umzug zu Infomaniak, also zu Schweizer Hosting</li>
-              <li>Neuaufbau mit Docker Compose, persistenten Volumes und, wo sinnvoll, Cloud-init</li>
-              <li>Reverse Proxy mit TLS, nur die nötigen Ports offen</li>
-              <li>Backups von Datenbank und Bibliothek mit Offsite-Kopie und einem echten Restore-Test</li>
-              <li>Update auf Immich v3, danach Container-Zustand, Speicher und Updates im Blick behalten</li>
-              <li>Später: Gesichtserkennung, Smart Search und geteilte Alben für die Familie</li>
-            </ul>
-          </div>
-        </div>
-        <a class="more" href="https://immich.gisigeronline.ch" target="_blank" rel="noopener">immich.gisigeronline.ch öffnen</a>
-      </article>
+      <div class="group group-school">
+        <h3 class="group-head">In der Schule</h3>
+        <ul class="project-list">
+          <li>
+            <div class="p-head"><h4>Cloud-native Bootcamp</h4></div>
+            <p class="tech">AWS · Docker · GitLab · Feb. – Juli 2026</p>
+            <p>Ein Zusatzkurs der TBZ zu Cloud und Containern. Mit zwei Klassenkameraden habe ich alles von Load Balancing auf AWS bis zu einem Docker Swarm mit fünf Nodes und Monitoring aufgebaut und dokumentiert.</p>
+            <a class="more" href="projekte/cloud-native-bootcamp/">Zur Projektseite</a>
+          </li>
+          <li>
+            <div class="p-head"><h4>PowerShell-ToolBox</h4></div>
+            <p class="tech">PowerShell · Windows Forms · winget · Dez. 2025 – Jan. 2026</p>
+            <p>Ein Windows-Tool mit grafischer Oberfläche, das Apps per winget installiert, aktualisiert und entfernt, gebaut für Modul 122.</p>
+            <a class="more" href="projekte/powershell-toolbox/">Zur Projektseite</a>
+          </li>
+        </ul>
+      </div>
 
-      <ul class="project-list">
-        <li>
-          <h3>Cloud-native Bootcamp</h3>
-          <p class="tech">AWS · Docker · GitLab</p>
-          <p>Alles, was ich im Cloud-native-Kurs der TBZ gebaut habe, praktisch umgesetzt und mit zwei Klassenkameraden in GitLab dokumentiert.</p>
-          <details class="fold">
-            <summary>Was drin ist</summary>
-            <p>
-              Auf AWS: EC2 und S3, Cloud-init, eine eigene VPC, Load Balancing mit Auto Scaling, Snapshots und ein Client-VPN mit Zertifikats-Authentifizierung.
-              Mit Containern: Docker und Podman, Compose, ein Docker Swarm mit fünf Nodes sowie Monitoring mit Prometheus und Grafana inklusive Trivy-Image-Scans.
-            </p>
-          </details>
-          <a class="more" href="https://gitlab.com/jogi_gl/cloud-native-bootcamp" target="_blank" rel="noopener">Dokumentation auf GitLab lesen</a>
-        </li>
-        <li>
-          <h3>PowerShell-ToolBox</h3>
-          <p class="tech">PowerShell · winget · JSON</p>
-          <p>Ein modulares PowerShell-Skript, das einen Windows-Client einrichtet, wartet und anpasst, gebaut für Modul 122.</p>
-          <details class="fold">
-            <summary>Was es macht</summary>
-            <p>
-              Es installiert Apps per <code>winget</code> aus einer JSON-Konfiguration, räumt temporäre Dateien und den Papierkorb auf, setzt System-Tweaks und führt eigene Skripte aus.
-              Es war die praktische Arbeit (LB2) im Modul 122, <em>Abläufe mit einer Scriptsprache automatisieren</em>.
-            </p>
-          </details>
-          <a class="more" href="https://github.com/josiagisiger/PowerShell-ToolBox" target="_blank" rel="noopener">Code auf GitHub ansehen</a>
-        </li>
-        <li>
-          <h3>Website des conveniat27</h3>
-          <p class="tech">TypeScript · Next.js · Payload CMS</p>
-          <p>
-            Ich arbeite an der offiziellen Website und App des conveniat27 mit, des nationalen Cevi-Lagers der Schweiz.
-            Mein aktueller Pull Request erweitert den Ablauf für den Besuchstag um Kinder unter sechs Jahren und um Besucher ohne SBB-Tageskarte.
-          </p>
-          <a class="more" href="https://github.com/cevi/conveniat-webpage/pull/2915" target="_blank" rel="noopener">Pull Request ansehen</a>
-        </li>
-        <li>
-          <h3>PowerShell-Lernpfad</h3>
-          <p class="tech">PowerShell · ps2exe</p>
-          <p>Zehn eigenständige PowerShell-Tools, vom Einfachen zum Fortgeschrittenen.</p>
-          <details class="fold">
-            <summary>Die zehn Tools</summary>
-            <p>
-              Systeminfos, Datei-Inventare, sicheres Kopieren mit Fehler-Logging, Backups und ein Live-Health-Monitor,
-              bis hin zu einem Support-Dump-Tool, das mit <code>ps2exe</code> als <code>.exe</code> verpackt ist.
-            </p>
-          </details>
-          <a class="more" href="https://github.com/josiagisiger/PowerShell-Learning" target="_blank" rel="noopener">Code auf GitHub ansehen</a>
-        </li>
-        <li>
-          <h3>LuaCraft</h3>
-          <p class="tech">Lua · Teamprojekt</p>
-          <p>Ein Teamprojekt im Modul 437, in dem wir Lua-Programme für Computer und Turtles in Minecraft geschrieben haben. Ich habe das Skript für die Grid-Mining-Turtle geschrieben.</p>
-          <a class="more" href="https://github.com/NoctisNex/LuaCraft/pull/1" target="_blank" rel="noopener">Meinen Beitrag ansehen</a>
-        </li>
-      </ul>
+      <div class="group group-free">
+        <h3 class="group-head">In der Freizeit</h3>
+        <ul class="project-list">
+          <li>
+            <div class="p-head"><h4>Selbst gehosteter Immich-Fotoserver</h4><span class="status">In Arbeit</span></div>
+            <p class="tech">Docker Compose · Linux · Cloud-Hosting</p>
+            <p>Mein eigenes Foto- und Video-Backup als selbst gehostete Alternative zu Google Fotos. Er läuft bereits, aber auf einer veralteten Version, deshalb baue ich ihn sauber neu auf.</p>
+            <a class="more" href="projekte/immich/">Zur Projektseite</a>
+          </li>
+          <li>
+            <div class="p-head"><h4>Website und App des conveniat27</h4><span class="status">Laufend</span></div>
+            <p class="tech">TypeScript · Next.js · Payload CMS</p>
+            <p>Die offizielle Website und App des conveniat27, des nationalen Cevi-Lagers im Sommer 2027. Ich arbeite zusammen mit einem Team von Freiwilligen daran, der Code ist Open Source.</p>
+            <a class="more" href="projekte/conveniat27/">Zur Projektseite</a>
+          </li>
+          <li id="dotfiles">
+            <div class="p-head"><h4>Eigene Dotfiles für CachyOS</h4><span class="status later">Geplant</span></div>
+            <p class="tech">Linux · Hyprland · Git</p>
+            <p>Mein Desktop basiert noch auf den HyDE-Dotfiles. Als Nächstes möchte ich eine eigene Konfiguration aufbauen und sie in einem öffentlichen Repository auf GitHub veröffentlichen.</p>
+          </li>
+          <li>
+            <div class="p-head"><h4>PowerShell-Lernpfad</h4></div>
+            <p class="tech">PowerShell · ps2exe · Okt. – Nov. 2025</p>
+            <p>Zehn eigenständige PowerShell-Tools vom Einfachen zum Fortgeschrittenen, bis zu einem Support-Tool, das als <code>.exe</code> verpackt werden soll.</p>
+            <a class="more" href="projekte/powershell-learning/">Zur Projektseite</a>
+          </li>
+        </ul>
+      </div>
     </section>
 
-    <section id="setup" class="wrap block">
-      <h2>Mein Setup zu Hause</h2>
-      <p class="intro">Seit fast einem Jahr nutze ich Linux als tägliches System.</p>
-      <dl class="specs">
-        <div><dt>Distribution</dt><dd>CachyOS, eine auf Arch basierende Distribution mit leistungsoptimierten Kernels</dd></div>
-        <div><dt>Desktop</dt><dd>Hyprland, ein Tiling-Wayland-Compositor, eingerichtet mit den HyDE-Dotfiles</dd></div>
-        <div><dt>Dateisystem</dt><dd>Btrfs mit Snapper-Snapshots, die direkt aus Limine bootbar sind, damit ein missglücktes Update nur ein Rollback entfernt ist</dd></div>
-        <div><dt>Self-Hosting</dt><dd>Immich-Fotoserver auf Hetzner Cloud, siehe <a href="#projects">Was ich gebaut habe</a></dd></div>
-      </dl>
-      <p class="setup-note">Im Alltag damit zu arbeiten hält mein Linux-Wissen auch ausserhalb der Arbeit in Übung: Pakete, Updates, Fehlersuche und die Konfiguration meines eigenen Desktops.</p>
+    <section id="setup" class="wrap block split">
+      <header>
+        <h2>Linux zu Hause</h2>
+      </header>
+      <div class="prose">
+        <p>
+          Seit fast einem Jahr nutze ich Linux als tägliches System. CachyOS mit dem Hyprland-Desktop habe ich in meiner Freizeit selbst eingerichtet,
+          und die tägliche Nutzung hält mein Linux-Wissen auch ausserhalb der Arbeit in Übung.
+        </p>
+        <p>Als Nächstes kommt eine eigene Konfiguration, siehe <a href="#dotfiles">Eigene Dotfiles für CachyOS</a>.</p>
+      </div>
     </section>
 
     <section id="certificates" class="wrap block split">
@@ -340,22 +304,10 @@
             <li>PowerShell</li>
             <li>Python</li>
             <li>TypeScript</li>
-            <li>Lua</li>
             <li>Git, GitHub &amp; GitLab</li>
           </ul>
         </div>
       </div>
-    </section>
-
-    <section id="milestones" class="wrap block">
-      <h2>Meilensteine</h2>
-      <ol class="milestones">
-        <li><span class="when">Nov. 2026</span>Feature-Pull-Request für die Website des conveniat27, des nationalen Cevi-Lagers, eröffnet.</li>
-        <li><span class="when">Aug. 2026</span>Vom Lernenden zum System Engineer bei Julius Bär.</li>
-        <li><span class="when">Juli 2026</span>Cloud-native Bootcamp der TBZ abgeschlossen, mit zwei Modulzertifikaten und zwei Red Hat Badges.</li>
-        <li><span class="when">Apr. 2026</span>Spezialisierung Splunk Search Expert abgeschlossen.</li>
-        <li><span class="when">Dez. 2025</span>PowerShell-ToolBox für Modul 122 gebaut und dokumentiert.</li>
-      </ol>
     </section>
 
     <section id="outside" class="wrap block">
@@ -377,36 +329,53 @@
       </div>
     </section>
 
-    <section id="plans" class="wrap block split">
+    <section id="timeline" class="wrap block split">
       <header>
-        <h2>Pläne für 2027 und danach</h2>
+        <h2>Zeitleiste</h2>
+        <p class="intro">Was als Nächstes kommt und was bei der Arbeit, in der Schule und in der Freizeit passiert ist.</p>
       </header>
-      <ol class="rows">
-        <li>
-          <p class="when">Feb. – Nov. 2027</p>
-          <div>
-            <h3>Militärdienst als Rettungssoldat</h3>
-            <p class="where">Wangen an der Aare</p>
-            <p>
-              Ich absolviere die Rekrutenschule (RS) als Rettungssoldat in Wangen an der Aare, wo alle Rettungstruppen der Armee ausgebildet werden.
-              Die Rettungstruppen unterstützen zivile Behörden bei Katastrophenhilfe und Rettungseinsätzen.
-              Als <em>Durchdiener</em> leiste ich meinen ganzen Dienst am Stück, voraussichtlich bis November 2027, statt jedes Jahr in den WK einzurücken.
-            </p>
-          </div>
-        </li>
-        <li>
-          <p class="when">Später</p>
-          <div>
-            <h3>Weiterbildung</h3>
-            <p class="where">Noch nicht entschieden</p>
-            <p>Zwei Lehrgänge, die mich interessieren:</p>
-            <ul class="plan">
-              <li>Dipl. Informatiker/in HF, Cloud-native Engineer an der TBZ, aufbauend auf dem Bootcamp</li>
-              <li>Dipl. Informatiker/in HF Plattformentwicklung mit Schwerpunkt Cyber Security bei ipso! Bildung</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
+      <div>
+        <h3 class="tl-label">Demnächst</h3>
+        <ol class="rows timeline">
+          <li>
+            <p class="when">Feb. – Nov. 2027</p>
+            <p class="kind"><span class="tag tag-mil">Militär</span></p>
+            <div>
+              <h4>Militärdienst als Rettungssoldat</h4>
+              <p class="where">Wangen an der Aare</p>
+              <p>
+                Ich absolviere die Rekrutenschule (RS) als Rettungssoldat in Wangen an der Aare, wo alle Rettungstruppen der Armee ausgebildet werden.
+                Die Rettungstruppen unterstützen zivile Behörden bei Katastrophenhilfe und Rettungseinsätzen.
+                Als <em>Durchdiener</em> leiste ich meinen ganzen Dienst am Stück, voraussichtlich bis November 2027, statt jedes Jahr in den WK einzurücken.
+              </p>
+            </div>
+          </li>
+          <li>
+            <p class="when">Später</p>
+            <p class="kind"><span class="tag tag-school">Schule</span></p>
+            <div>
+              <h4>Weiterbildung</h4>
+              <p class="where">Noch nicht entschieden</p>
+              <p>Zwei Lehrgänge, die mich interessieren:</p>
+              <ul class="plan">
+                <li>Dipl. Informatiker/in HF, Cloud-native Engineer an der TBZ, aufbauend auf dem Bootcamp</li>
+                <li>Dipl. Informatiker/in HF Plattformentwicklung mit Schwerpunkt Cyber Security bei ipso! Bildung</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <h3 class="tl-label">Bisher</h3>
+        <ol class="rows timeline">
+          <li><p class="when">Nov. 2026</p><p class="kind"><span class="tag tag-free">Freizeit</span></p><div><p>Erste eigene Entwicklungsarbeit an der Website des conveniat27, zusammen mit dem Freiwilligen-Team.</p></div></li>
+          <li><p class="when">Aug. 2026</p><p class="kind"><span class="tag tag-work">Arbeit</span></p><div><p>Vom Lernenden zum System Engineer bei Julius Bär.</p></div></li>
+          <li><p class="when">Juli 2026</p><p class="kind"><span class="tag tag-school">Schule</span></p><div><p>Lehrabschluss als ICT-Fachmann EFZ mit 5.3 und Auszeichnung für den Abschluss <em>im Rang</em>.</p></div></li>
+          <li><p class="when">Juli 2026</p><p class="kind"><span class="tag tag-school">Schule</span></p><div><p>Cloud-native Bootcamp der TBZ abgeschlossen, mit Zertifikaten für die Module 346 und 169.</p></div></li>
+          <li><p class="when">Jan. 2026</p><p class="kind"><span class="tag tag-school">Schule</span></p><div><p>PowerShell-ToolBox für Modul 122 abgegeben.</p></div></li>
+          <li><p class="when">Okt. 2025</p><p class="kind"><span class="tag tag-free">Freizeit</span></p><div><p>PowerShell-Lernpfad begonnen: zehn Tools vom Einfachen zum Fortgeschrittenen.</p></div></li>
+          <li><p class="when">Aug. 2023</p><p class="kind"><span class="tag tag-work">Arbeit</span></p><div><p>Lehre als ICT-Fachmann EFZ bei Julius Bär begonnen.</p></div></li>
+        </ol>
+      </div>
     </section>
 
     <section id="contact" class="wrap block contact">

@@ -8,4 +8,5 @@ Personal website of Josia Gisiger, hosted with GitHub Pages:
 - German: https://josiagisiger.github.io/portfolio/de/
 
 Plain HTML and CSS, no build step. `index.html` is the English page and `de/index.html` the German one; both share `style.css`.
-Keep the two pages in sync when changing content, and push to `main` to update the site.
+Each project has its own page: `projects/<name>/index.html` in English and `de/projekte/<name>/index.html` in German.
+Keep both languages in sync when changing content, bump the `?v=` on the `style.css` links after changing the CSS, and push to `main` to update the site.

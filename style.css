@@ -1,4 +1,5 @@
-/* Palette: soft charcoal text, light neutrals, one teal-blue accent */
+/* Palette: soft charcoal text, light neutrals, one teal-blue accent,
+   plus a pastel pair per category (work, school, free time, military) */
 :root {
   --bg: #fbfbf8;
   --ink: #2b2e33;
@@ -7,6 +8,17 @@
   --rule: #c9d6dc;
   --tint: #eaf2f4;
   --accent: #2f6f86;
+
+  --work: #245a6d;
+  --work-bg: #e3eef2;
+  --school: #3d4396;
+  --school-bg: #e9eaf8;
+  --school-line: #b9bde6;
+  --free: #2c6a38;
+  --free-bg: #e4f1e5;
+  --free-line: #b3d6b8;
+  --mil: #665718;
+  --mil-bg: #f0ecdc;
 }
 
 * { box-sizing: border-box; }
@@ -186,12 +198,12 @@ code {
 }
 #work { padding-top: 64px; }
 #projects { padding-top: 112px; }
+#setup { padding-top: 88px; }
 #certificates { padding-top: 96px; }
 #schools { padding-top: 72px; }
 #skills { padding-top: 88px; }
-#milestones { padding-top: 56px; }
 #outside { padding-top: 80px; }
-#plans { padding-top: 96px; }
+#timeline { padding-top: 96px; }
 #contact { padding-top: 112px; padding-bottom: 72px; }
 
 /* Heading column on the left, content on the right */
@@ -201,6 +213,7 @@ code {
   gap: 48px;
 }
 .split > header { position: sticky; top: 92px; align-self: start; }
+.prose { max-width: 62ch; }
 
 /* Dated rows */
 .rows {
@@ -235,20 +248,23 @@ code {
 }
 .honours li { margin: 3px 0; }
 
-/* Projects */
-.feature {
-  border-top: 2px solid var(--rule);
-  padding-top: 22px;
-  margin: 28px 0 56px;
+/* Category tags */
+.tag {
+  display: inline-block;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--c-bg);
+  color: var(--c);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
 }
-.feature-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 14px;
-  margin-bottom: 8px;
-}
-.feature h3 { font-size: 1.6rem; }
+.tag-work { --c: var(--work); --c-bg: var(--work-bg); }
+.tag-school { --c: var(--school); --c-bg: var(--school-bg); }
+.tag-free { --c: var(--free); --c-bg: var(--free-bg); }
+.tag-mil { --c: var(--mil); --c-bg: var(--mil-bg); }
+
 .status {
   font-size: 0.8rem;
   font-weight: 600;
@@ -256,19 +272,32 @@ code {
   border: 1px solid currentColor;
   border-radius: 999px;
   padding: 0 10px;
+  white-space: nowrap;
 }
-.feature-cols {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 40px;
-  margin: 18px 0 6px;
+.status.later {
+  color: var(--muted);
+  border-style: dashed;
 }
-.plan {
-  margin: 0;
-  padding-left: 1.1em;
+
+/* Projects, grouped by school and free time */
+.group-school { --c: var(--school); --c-line: var(--school-line); }
+.group-free { --c: var(--free); --c-line: var(--free-line); }
+.group { margin-top: 36px; }
+.group + .group { margin-top: 56px; }
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+  margin-bottom: 4px;
 }
-.plan li { margin-bottom: 4px; }
-.plan li::marker { color: var(--accent); }
+.group-head::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+}
 
 .project-list {
   list-style: none;
@@ -279,8 +308,19 @@ code {
   gap: 0 48px;
 }
 .project-list > li {
-  border-top: 1px solid var(--line);
-  padding: 20px 0 6px;
+  border-top: 2px solid var(--c-line);
+  padding: 18px 0 10px;
+}
+.p-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.p-head h4 {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.2rem;
+  margin: 0;
 }
 .tech {
   color: var(--muted);
@@ -333,22 +373,8 @@ code {
   padding: 5px 0;
   border-bottom: 1px solid var(--line);
   font-size: 0.95rem;
-  line-height: 1.45;
+  line-height: 1.5;
 }
-
-/* Milestones */
-.milestones {
-  list-style: none;
-  margin: 20px 0 0;
-  padding: 0;
-  columns: 2;
-  column-gap: 48px;
-}
-.milestones li {
-  break-inside: avoid;
-  margin-bottom: 14px;
-}
-.milestones .when { display: block; }
 
 /* Outside work */
 .outside {
@@ -358,6 +384,38 @@ code {
   margin-top: 24px;
 }
 .outside .where { margin-bottom: 10px; }
+
+/* Timeline: date, category, then what happened */
+.tl-label {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+.tl-label ~ .tl-label { margin-top: 40px; }
+.timeline > li {
+  grid-template-columns: 7.5rem 6.5rem 1fr;
+  gap: 16px;
+  padding: 14px 0;
+}
+.timeline > li:first-child { padding-top: 8px; }
+.timeline .when,
+.timeline .kind { margin: 0; line-height: 1.7; }
+.timeline > li > div > :last-child { margin-bottom: 0; }
+.timeline h4 {
+  font-size: 1.05rem;
+  margin: 0;
+  line-height: 1.7;
+}
+.timeline .where { margin: 0 0 6px; }
+
+.plan {
+  margin: 0;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.plan li { margin-bottom: 4px; }
+.plan li::marker { color: var(--accent); }
 
 /* Contact */
 .contact p.big {
@@ -376,63 +434,82 @@ code {
   font-size: 0.85rem;
 }
 
+/* Project pages */
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 28px;
+  font-weight: 500;
+}
+.page-head {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 56px;
+  align-items: end;
+  padding-top: 32px;
+  padding-bottom: 56px;
+}
+.page-head h1 {
+  font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+  margin-top: 14px;
+}
+.page-head .subtitle { max-width: 40ch; margin-bottom: 0; }
+.page-body .split { padding-top: 56px; }
+.page-body .split:first-child { padding-top: 0; }
+.page-body .split > div > :last-child { margin-bottom: 0; }
+.page-body .plan { margin-bottom: 10px; }
+
+/* Numbered steps on project pages */
+.steps {
+  margin: 8px 0 10px;
+  border-top: 2px solid var(--c-line, var(--rule));
+}
+.steps div {
+  display: grid;
+  grid-template-columns: 11.5rem 1fr;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.55;
+}
+.steps dt { font-weight: 600; }
+.steps dd { margin: 0; }
+
+.next {
+  margin-top: 88px;
+  padding-bottom: 48px;
+}
+.next p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
 @media (max-width: 800px) {
   .site-head nav { display: none; }
-  .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 48px; padding-bottom: 40px; }
+  .hero, .page-head { grid-template-columns: 1fr; gap: 36px; padding-top: 48px; padding-bottom: 40px; }
+  .page-head { padding-top: 8px; }
   .split { grid-template-columns: 1fr; gap: 8px; }
   .split > header { position: static; }
   .rows > li { grid-template-columns: 1fr; gap: 2px; }
-  .feature-cols { grid-template-columns: 1fr; gap: 16px; }
+  .timeline > li { grid-template-columns: auto 1fr; gap: 4px 12px; }
+  .timeline > li > div { grid-column: 1 / -1; }
   .project-list { grid-template-columns: 1fr; }
   .skills { grid-template-columns: 1fr 1fr; gap: 24px; }
-  .milestones { columns: 1; }
   .outside { grid-template-columns: 1fr; gap: 28px; }
   .certs summary { grid-template-columns: 1fr; }
+  .steps div { grid-template-columns: 1fr; gap: 0; }
+  .page-body .split { padding-top: 40px; }
   #projects, #contact { padding-top: 80px; }
+  #setup, #timeline { padding-top: 72px; }
 }
 
 @media (max-width: 420px) {
   .skills { grid-template-columns: 1fr; }
   .glance div { grid-template-columns: 6.5rem 1fr; }
-}
-
-/* Home setup: spec sheet */
-.specs {
-  margin: 8px 0 0;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0 48px;
-}
-.specs div {
-  padding: 14px 0;
-  border-top: 1px solid var(--rule);
-}
-.specs dt {
-  font-family: "Source Serif 4", Georgia, serif;
-  font-weight: 600;
-  font-size: 1.05rem;
-  margin-bottom: 2px;
-}
-.specs dd { margin: 0; color: var(--muted); }
-.setup-note { max-width: 62ch; margin-top: 18px; }
-#setup { padding-top: 96px; }
-
-/* Folded project details */
-.fold summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--accent);
-  font-weight: 500;
-  cursor: pointer;
-  list-style: none;
-}
-.fold summary::-webkit-details-marker { display: none; }
-.fold summary::after { content: "+"; margin-left: 8px; }
-.fold[open] summary::after { content: "\2013"; }
-.fold p { margin-top: 0; }
-
-@media (max-width: 800px) {
-  .specs { grid-template-columns: 1fr; }
-  #setup { padding-top: 72px; }
 }

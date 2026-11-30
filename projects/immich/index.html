@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Self-hosted Immich photo server · Josia Gisiger</title>
+  <meta name="description" content="Josia Gisiger's self-hosted Immich photo server: today's setup and the plan to rebuild it with Docker Compose on Swiss hosting.">
+  <link rel="alternate" hreflang="en" href="https://josiagisiger.github.io/portfolio/projects/immich/">
+  <link rel="alternate" hreflang="de" href="https://josiagisiger.github.io/portfolio/de/projekte/immich/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=4">
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="name" href="../../">Josia Gisiger</a>
+      <nav aria-label="Sections">
+        <a href="../../#work">Work</a>
+        <a href="../../#projects">Projects</a>
+        <a href="../../#certificates">Certificates</a>
+        <a href="../../#timeline">Timeline</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+      <div class="lang" aria-label="Language">
+        <a href="./" aria-current="page">EN</a>
+        <a href="../../de/projekte/immich/" hreflang="de" lang="de">DE</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap group-free">
+    <a class="back" href="../../#projects">← All projects</a>
+    <header class="page-head">
+      <div>
+        <span class="tag tag-free">Free-time project</span>
+        <h1>Self-hosted Immich photo server</h1>
+        <p class="subtitle">My own photo and video backup, a self-hosted alternative to Google Photos. It works, but it's out of date, so I'm rebuilding it properly.</p>
+      </div>
+      <dl class="glance">
+          <div><dt>Status</dt><dd><span class="status">In progress</span></dd></div>
+          <div><dt>Today</dt><dd>Hetzner Cloud, Immich v2.2</dd></div>
+          <div><dt>Next</dt><dd>Infomaniak, Docker Compose</dd></div>
+          <div><dt>Built with</dt><dd>Linux, Docker Compose, cloud-init</dd></div>
+          <div><dt>Also</dt><dd>Mini-project of the <a href="../cloud-native-bootcamp/">Cloud-native Bootcamp</a></dd></div>
+      </dl>
+    </header>
+
+    <div class="page-body">
+      <section id="why-immich" class="split">
+        <header>
+          <h2>Why Immich</h2>
+        </header>
+        <div>
+          <p>
+            Immich is an open-source photo and video platform with apps for phones and the browser.
+            Running it myself means my photos stay on a server I control, and it gives me a real service to look after outside of work.
+          </p>
+        </div>
+      </section>
+
+      <section id="today" class="split">
+        <header>
+          <h2>Today</h2>
+        </header>
+        <div>
+          <p>It runs on a Hetzner Cloud server that I set up by hand, on Immich v2.2, a full major version behind.</p>
+        </div>
+      </section>
+
+      <section id="the-plan" class="split">
+        <header>
+          <h2>The plan</h2>
+        </header>
+        <div>
+          <dl class="steps">
+            <div><dt>Hosting</dt><dd>Move to Swiss hosting at Infomaniak.</dd></div>
+            <div><dt>Setup</dt><dd>Docker Compose with an <code>.env</code> file and persistent volumes, plus cloud-init where it makes sense, so the server can be rebuilt from code.</dd></div>
+            <div><dt>Access</dt><dd>A reverse proxy with TLS, or access through a VPN, with only the necessary ports open.</dd></div>
+            <div><dt>Phones</dt><dd>Automatic backup from the Immich mobile app.</dd></div>
+            <div><dt>Backups</dt><dd>Database dumps and library backups with an offsite copy, plus a real restore test.</dd></div>
+            <div><dt>Operations</dt><dd>Upgrade to Immich v3, then keep an eye on container health and storage, with a plan for updates.</dd></div>
+            <div><dt>Later</dt><dd>Face recognition and smart search, hardware transcoding, external libraries, and accounts and shared albums for the family.</dd></div>
+          </dl>
+        </div>
+      </section>
+    </div>
+
+    <nav class="next" aria-label="Next project">
+      <p>Next project</p>
+      <a href="../conveniat27/">conveniat27 website and app</a>
+    </nav>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© 2026 Josia Gisiger · <a href="https://github.com/josiagisiger" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/josia-gisiger/" target="_blank" rel="noopener">LinkedIn</a></p>
+  </footer>
+
+  <script>
+    // Keep the current section when switching language
+    document.querySelectorAll('.lang a').forEach(function (a) {
+      a.addEventListener('click', function () { a.hash = location.hash; });
+    });
+  </script>
+</body>
+</html>

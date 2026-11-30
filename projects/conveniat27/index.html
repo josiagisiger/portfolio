@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>conveniat27 website and app · Josia Gisiger</title>
+  <meta name="description" content="The conveniat27 website and app, built by a team of volunteers for the national Cevi camp in 2027. Josia Gisiger is one of them.">
+  <link rel="alternate" hreflang="en" href="https://josiagisiger.github.io/portfolio/projects/conveniat27/">
+  <link rel="alternate" hreflang="de" href="https://josiagisiger.github.io/portfolio/de/projekte/conveniat27/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=4">
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="name" href="../../">Josia Gisiger</a>
+      <nav aria-label="Sections">
+        <a href="../../#work">Work</a>
+        <a href="../../#projects">Projects</a>
+        <a href="../../#certificates">Certificates</a>
+        <a href="../../#timeline">Timeline</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+      <div class="lang" aria-label="Language">
+        <a href="./" aria-current="page">EN</a>
+        <a href="../../de/projekte/conveniat27/" hreflang="de" lang="de">DE</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap group-free">
+    <a class="back" href="../../#projects">← All projects</a>
+    <header class="page-head">
+      <div>
+        <span class="tag tag-free">Free-time project</span>
+        <h1>conveniat27 website and app</h1>
+        <p class="subtitle">The official website and app of conveniat27, the national Cevi camp in summer 2027. I work on it together with a team of volunteers.</p>
+      </div>
+      <dl class="glance">
+          <div><dt>Status</dt><dd><span class="status">Ongoing</span></dd></div>
+          <div><dt>Camp</dt><dd>24 July – 2 August 2027</dd></div>
+          <div><dt>Team</dt><dd>Volunteers</dd></div>
+          <div><dt>Built with</dt><dd>TypeScript, Next.js, Payload CMS</dd></div>
+          <div><dt>Website</dt><dd><a href="https://conveniat27.ch" target="_blank" rel="noopener">conveniat27.ch</a></dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/cevi/conveniat-webpage" target="_blank" rel="noopener">View it on GitHub</a></dd></div>
+      </dl>
+    </header>
+
+    <div class="page-body">
+      <section id="the-camp" class="split">
+        <header>
+          <h2>The camp</h2>
+        </header>
+        <div>
+          <p>
+            conveniat27 is the national camp of Cevi Schweiz, the Swiss YMCA/YWCA, from 24 July to 2 August 2027.
+            The website and app are where participants, volunteers and visitors find what they need to know about the camp.
+          </p>
+        </div>
+      </section>
+
+      <section id="the-project" class="split">
+        <header>
+          <h2>The project</h2>
+        </header>
+        <div>
+          <p>The website and the app share one code base, which is open source on GitHub. It's built with:</p>
+          <ul class="plan">
+            <li>Next.js with the App Router and tRPC, written in TypeScript</li>
+            <li>Payload CMS as a self-hosted headless CMS for the content</li>
+            <li>React with Tailwind CSS and shadcn/ui</li>
+            <li>MongoDB, PostgreSQL and SeaweedFS for data and files, all self-hosted</li>
+            <li>A progressive web app, so the app works on phones</li>
+            <li>A Docker dev container for development</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="my-part" class="split">
+        <header>
+          <h2>My part</h2>
+        </header>
+        <div>
+          <p>
+            I'm one of the volunteers working on it. I started out testing the site and reporting bugs in 2025,
+            and now I also build features myself, together with the rest of the team.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <nav class="next" aria-label="Next project">
+      <p>Next project</p>
+      <a href="../powershell-learning/">PowerShell learning path</a>
+    </nav>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© 2026 Josia Gisiger · <a href="https://github.com/josiagisiger" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/josia-gisiger/" target="_blank" rel="noopener">LinkedIn</a></p>
+  </footer>
+
+  <script>
+    // Keep the current section when switching language
+    document.querySelectorAll('.lang a').forEach(function (a) {
+      a.addEventListener('click', function () { a.hash = location.hash; });
+    });
+  </script>
+</body>
+</html>
