@@ -19,4 +19,5 @@
   <symbol id="firetruck" viewBox="0 0 24 24"><path d="M3 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M7 18h8m4 0h2v-6a5 5 0 0 0 -5 -5h-1l1.5 5h4.5"/><path d="M12 18v-11h3"/><path d="M3 17l0 -5l9 0"/><path d="M3 9l18 -6"/><path d="M6 12l0 -4"/></symbol>
   <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></symbol>
   <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M5 12l6 6"/><path d="M5 12l6 -6"/></symbol>
+  <symbol id="brand-git" viewBox="0 0 24 24"><path d="M15 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11 8a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M12 15v-6"/><path d="M15 11l-2 -2"/><path d="M11 7l-1.9 -1.9"/><path d="M13.446 2.6l7.955 7.954a2.045 2.045 0 0 1 0 2.892l-7.955 7.955a2.045 2.045 0 0 1 -2.892 0l-7.955 -7.955a2.045 2.045 0 0 1 0 -2.892l7.955 -7.955a2.045 2.045 0 0 1 2.892 0"/></symbol>
 </svg>

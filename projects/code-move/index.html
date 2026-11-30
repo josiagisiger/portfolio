@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Moving my code to GitLab or Codeberg · Josia Gisiger</title>
+  <meta name="description" content="Josia Gisiger's evaluation of moving private code from GitHub to GitLab or Codeberg: private repositories, CI, hosting and migration compared.">
+  <link rel="alternate" hreflang="en" href="https://josiagisiger.github.io/portfolio/projects/code-move/">
+  <link rel="alternate" hreflang="de" href="https://josiagisiger.github.io/portfolio/de/projekte/code-move/">
+  <link rel="icon" href="../../assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=6">
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="name" href="../../">Josia Gisiger</a>
+      <nav aria-label="Sections">
+        <a href="../../#work">Work</a>
+        <a href="../../#projects">Projects</a>
+        <a href="../../#certificates">Certificates</a>
+        <a href="../../#timeline">Timeline</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+      <div class="lang" aria-label="Language">
+        <a href="./" aria-current="page">EN</a>
+        <a href="../../de/projekte/code-move/" hreflang="de" lang="de">DE</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap group-free">
+    <a class="back" href="../../#projects"><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#arrow-left"/></svg>All projects</a>
+    <header class="page-head">
+      <div>
+        <div class="page-kind"><span class="p-icon"><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#brand-git"/></svg></span><span class="tag tag-free"><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#home"/></svg>Free-time project</span></div>
+        <h1>Moving my code to GitLab or Codeberg</h1>
+        <p class="subtitle">My private code is on GitHub today. I'm evaluating a move to GitLab or Codeberg, and the project is still in the planning phase.</p>
+      </div>
+      <dl class="glance">
+          <div><dt>Status</dt><dd><span class="status later">Planning</span></dd></div>
+          <div><dt>Today</dt><dd>GitHub</dd></div>
+          <div><dt>Options</dt><dd>GitLab.com or Codeberg</dd></div>
+          <div><dt>Already using</dt><dd>GitLab for the <a href="../cloud-native-bootcamp/">Cloud-native Bootcamp</a></dd></div>
+      </dl>
+    </header>
+
+    <div class="page-body">
+      <section id="the-idea" class="split">
+        <header>
+          <h2>The idea</h2>
+        </header>
+        <div>
+          <p>
+            Before I move anything, I'm comparing the two platforms on the points that matter for personal, mostly private repositories:
+            who runs the platform, what it allows for private code, CI, and how easily my repositories and issues come over from GitHub.
+          </p>
+        </div>
+      </section>
+
+      <section id="the-evaluation" class="split">
+        <header>
+          <h2>The evaluation</h2>
+        </header>
+        <div>
+          <table class="compare">
+            <thead><tr><td></td><th scope="col">GitLab.com</th><th scope="col">Codeberg</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Run by</th><td data-label="GitLab.com">GitLab Inc., a US company. GitLab itself is open core.</td><td data-label="Codeberg">Codeberg e.V., a non-profit association in Berlin funded by members and donations. It runs Forgejo, which is free software.</td></tr>
+              <tr><th scope="row">Where it runs</th><td data-label="GitLab.com">On Google Cloud, behind Cloudflare.</td><td data-label="Codeberg">Mostly on its own hardware in Berlin, with backups and redundancy at netcup and Hetzner.</td></tr>
+              <tr><th scope="row">Private repositories</th><td data-label="GitLab.com">Allowed on the free tier, with up to five users per private namespace and 10 GiB of storage per project.</td><td data-label="Codeberg">Only for small personal things like notes and config files, or work around open-source projects. Around 100 MB of private content for people who contribute to free software.</td></tr>
+              <tr><th scope="row">CI/CD</th><td data-label="GitLab.com">GitLab CI/CD is built in, with 400 compute minutes a month on the free tier.</td><td data-label="Codeberg">Woodpecker CI after a request that volunteers review, or Forgejo Actions in a limited alpha or with your own runner.</td></tr>
+              <tr><th scope="row">Moving from GitHub</th><td data-label="GitLab.com">Built-in importer for repositories, issues, merge requests and comments.</td><td data-label="Codeberg">Migration tool for repositories with issues, labels, wiki, releases and milestones.</td></tr>
+              <tr><th scope="row">Static sites</th><td data-label="GitLab.com">GitLab Pages.</td><td data-label="Codeberg">Codeberg Pages, recently moved to a new server.</td></tr>
+            </tbody>
+          </table>
+          <p class="note">As of November 2026, based on each platform's own documentation and terms of use.</p>
+        </div>
+      </section>
+
+      <section id="what-i-ve-noticed-so-far" class="split">
+        <header>
+          <h2>What I've noticed so far</h2>
+        </header>
+        <div>
+          <p>
+            Codeberg's rules fit public, open-source code well, but they limit private repositories to small personal things.
+            That matters, because most of what I'd move is private. GitLab has no such limit, and I already use it for the bootcamp.
+            Codeberg, on the other hand, is run as a non-profit on hardware in Europe.
+          </p>
+        </div>
+      </section>
+
+      <section id="open-questions" class="split">
+        <header>
+          <h2>Open questions</h2>
+        </header>
+        <div>
+          <ul class="plan">
+            <li>Which of my repositories have to stay private, and which could be public?</li>
+            <li>Do I need hosted CI, or is my own runner enough?</li>
+            <li>Should this website move along, to GitLab Pages or Codeberg Pages?</li>
+            <li>Should GitHub keep a read-only mirror so existing links keep working?</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="next-steps" class="split">
+        <header>
+          <h2>Next steps</h2>
+        </header>
+        <div>
+          <ul class="plan">
+            <li>List everything on GitHub and sort it into private and public</li>
+            <li>Test-migrate one repository with its issues to each platform</li>
+            <li>Decide, move the repositories and update the links</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <nav class="next" aria-label="Next project">
+      <p>Next project</p>
+      <a href="../cloud-native-bootcamp/">Cloud-native Bootcamp<svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#arrow-right"/></svg></a>
+    </nav>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© 2026 Josia Gisiger · <a href="https://github.com/josiagisiger" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/josia-gisiger/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/josiagisiger/portfolio" target="_blank" rel="noopener">Source code</a></p>
+  </footer>
+
+  <script>
+    // Keep the current section when switching language
+    document.querySelectorAll('.lang a').forEach(function (a) {
+      a.addEventListener('click', function () { a.hash = location.hash; });
+    });
+  </script>
+</body>
+</html>
