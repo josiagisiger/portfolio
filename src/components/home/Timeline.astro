@@ -1,0 +1,38 @@
+---
+import Icon from '../Icon.astro';
+import TimelineList from './TimelineList.astro';
+import { kindIcons, kinds } from '../../data/kinds';
+import type { SiteContent } from '../../data/types';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { timeline: tl } = Astro.props.t;
+---
+
+<section id="timeline" class="wrap block split">
+  <header>
+    <h2>{tl.title}</h2>
+    <p class="intro">{tl.intro}</p>
+  </header>
+  <div>
+    <div class="filters" role="group" aria-label={tl.filterLabel} hidden>
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">{tl.all}</button>
+      {
+        kinds.map((kind) => (
+          <button type="button" class={`chip tag-${kind}`} data-filter={kind} aria-pressed="false">
+            <Icon name={kindIcons[kind]} />
+            {tl.kinds[kind]}
+          </button>
+        ))
+      }
+    </div>
+
+    <h3 class="tl-label">{tl.upcomingLabel}</h3>
+    <TimelineList items={tl.upcoming} labels={tl.kinds} />
+
+    <h3 class="tl-label">{tl.pastLabel}</h3>
+    <TimelineList items={tl.past} labels={tl.kinds} />
+  </div>
+</section>

@@ -1,0 +1,12 @@
+---
+import type { IconName } from '../icons';
+import { href } from '../i18n/routes';
+
+interface Props {
+  name: IconName;
+}
+
+const { name } = Astro.props;
+---
+
+<svg class="icon" aria-hidden="true"><use href={href(`assets/icons.svg#${name}`)}></use></svg>

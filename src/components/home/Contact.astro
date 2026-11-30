@@ -1,0 +1,21 @@
+---
+import Icon from '../Icon.astro';
+import type { SiteContent } from '../../data/types';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { contact } = Astro.props.t;
+---
+
+<section id="contact" class="wrap block contact">
+  <h2>{contact.title}</h2>
+  <p class="big">{contact.lead}</p>
+  <p class="hero-links">
+    <a class="btn btn-primary" href="mailto:josia.gisiger@ik.me"><Icon name="mail" />{contact.email}</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/in/josia-gisiger/" target="_blank" rel="noopener"
+      ><Icon name="brand-linkedin" />{contact.linkedin}</a
+    >
+  </p>
+</section>

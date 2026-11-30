@@ -1,0 +1,20 @@
+---
+// Numbered or labelled steps, e.g. the competence checks of a module.
+interface Props {
+  /** [label, description]; the description may contain inline HTML such as <code>. */
+  items: [string, string][];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="steps">
+  {
+    items.map(([label, text]) => (
+      <div>
+        <dt>{label}</dt>
+        <dd set:html={text} />
+      </div>
+    ))
+  }
+</dl>

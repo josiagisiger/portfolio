@@ -1,0 +1,75 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Tag from './Tag.astro';
+import Steps from './mdx/Steps.astro';
+import Compare from './mdx/Compare.astro';
+import Note from './mdx/Note.astro';
+import More from './mdx/More.astro';
+import { getContent } from '../data';
+import { homePath, href, projectPath, splitId } from '../i18n/routes';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+}
+
+const { entry } = Astro.props;
+const { lang, slug } = splitId(entry.id);
+const t = getContent(lang);
+const p = entry.data;
+const { Content } = await render(entry);
+
+// "Next project" cycles through the project pages in the same order as on the home page.
+const pages = (await getCollection('projects', (e) => splitId(e.id).lang === lang && e.data.page)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const next = pages[(pages.findIndex((e) => e.id === entry.id) + 1) % pages.length]!;
+
+const facts = [
+  ...(p.status
+    ? [{ label: t.projectPage.status, value: `<span class="status${p.status.planned ? ' later' : ''}">${p.status.label}</span>` }]
+    : []),
+  ...p.facts,
+];
+---
+
+<Base
+  lang={lang}
+  title={`${p.title} · Josia Gisiger`}
+  description={p.description}
+  alternates={{ en: projectPath('en', slug), de: projectPath('de', slug) }}
+>
+  <main id="top" class={`wrap group-${p.group}`}>
+    <a class="back" href={`${href(homePath(lang))}#projects`}><Icon name="arrow-left" />{t.projectPage.back}</a>
+    <header class="page-head">
+      <div>
+        <div class="page-kind">
+          <span class="p-icon" style={`view-transition-name: icon-${slug}`}><Icon name={p.icon} /></span>
+          <Tag kind={p.group} label={t.projectPage.kinds[p.group]} />
+        </div>
+        <h1 style={`view-transition-name: title-${slug}`}>{p.title}</h1>
+        <p class="subtitle">{p.subtitle}</p>
+      </div>
+      <dl class="glance">
+        {
+          facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd set:html={f.value} />
+            </div>
+          ))
+        }
+      </dl>
+    </header>
+
+    <div class="page-body">
+      <Content components={{ Steps, Compare, Note, More }} />
+    </div>
+
+    <nav class="next" aria-label={t.projectPage.next}>
+      <p>{t.projectPage.next}</p>
+      <a href={href(projectPath(lang, splitId(next.id).slug))}>{next.data.title}<Icon name="arrow-right" /></a>
+    </nav>
+  </main>
+</Base>

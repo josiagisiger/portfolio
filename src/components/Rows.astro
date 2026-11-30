@@ -1,0 +1,31 @@
+---
+import type { Row } from '../data/types';
+
+interface Props {
+  items: Row[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="rows">
+  {
+    items.map((row) => (
+      <li>
+        <p class="when">{row.when}</p>
+        <div>
+          <h3>{row.title}</h3>
+          <p class="where">{row.where}</p>
+          <p set:html={row.text} />
+          {row.honours && (
+            <ul class="honours">
+              {row.honours.map((h) => (
+                <li set:html={h} />
+              ))}
+            </ul>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>

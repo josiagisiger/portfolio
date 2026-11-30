@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from '../Icon.astro';
+import ProjectCard from './ProjectCard.astro';
+import { splitId, type Locale } from '../../i18n/routes';
+import type { SiteContent } from '../../data/types';
+
+interface Props {
+  lang: Locale;
+  t: SiteContent;
+}
+
+const { lang, t } = Astro.props;
+const projects = (await getCollection('projects', (e) => splitId(e.id).lang === lang)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const groups = [
+  { id: 'school', icon: 'school' },
+  { id: 'free', icon: 'home' },
+] as const;
+---
+
+<section id="projects" class="wrap block">
+  <h2>{t.projects.title}</h2>
+  {
+    groups.map(({ id, icon }) => (
+      <div class={`group group-${id}`}>
+        <h3 class="group-head">
+          <Icon name={icon} />
+          {t.projects.groups[id]}
+        </h3>
+        <ul class="project-list">
+          {projects
+            .filter((p) => p.data.group === id)
+            .map((entry) => (
+              <ProjectCard entry={entry} t={t} />
+            ))}
+        </ul>
+      </div>
+    ))
+  }
+</section>

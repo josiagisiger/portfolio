@@ -1,0 +1,31 @@
+---
+// Side-by-side comparison. On narrow screens each cell shows its column name.
+interface Props {
+  columns: [string, string];
+  /** [row label, first column, second column]; cells may contain inline HTML. */
+  rows: [string, string, string][];
+}
+
+const { columns, rows } = Astro.props;
+---
+
+<table class="compare">
+  <thead>
+    <tr>
+      <td></td>
+      {columns.map((c) => <th scope="col">{c}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map(([label, ...cells]) => (
+        <tr>
+          <th scope="row">{label}</th>
+          {cells.map((cell, i) => (
+            <td data-label={columns[i]} set:html={cell} />
+          ))}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

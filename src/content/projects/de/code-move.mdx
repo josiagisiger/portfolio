@@ -1,0 +1,73 @@
+---
+title: Umzug meines Codes zu GitLab oder Codeberg
+description: "Evaluation von Josia Gisiger zum Umzug von privatem Code von GitHub zu GitLab oder Codeberg: private Repositories, CI, Hosting und Migration im Vergleich."
+subtitle: Mein privater Code liegt heute auf GitHub. Ich prüfe einen Umzug zu GitLab oder Codeberg, das Projekt ist noch in der Planungsphase.
+summary: Mein privater Code liegt heute auf GitHub. Ich prüfe einen Umzug zu GitLab oder Codeberg und vergleiche, wie beide mit privaten Repositories, CI und der Migration umgehen.
+tech: Git · GitLab · Codeberg
+group: free
+order: 5
+icon: brand-git
+status: { label: In Planung, planned: true }
+peek:
+  - "GitLab: private Repos im Gratis-Tarif, 400 CI-Minuten pro Monat"
+  - "Codeberg: gemeinnützig in Berlin, private Repos nur für Kleines"
+  - "Stand: am Vergleichen, noch nichts umgezogen"
+facts:
+  - { label: Heute, value: GitHub }
+  - { label: Optionen, value: GitLab.com oder Codeberg }
+  - label: Schon im Einsatz
+    value: 'GitLab für das <a href="../cloud-native-bootcamp/">Cloud-native Bootcamp</a>'
+---
+
+## Die Idee
+
+Bevor ich etwas umziehe, vergleiche ich die beiden Plattformen in den Punkten, die für persönliche, meist private Repositories zählen:
+wer die Plattform betreibt, was sie für privaten Code erlaubt, CI und wie einfach meine Repositories und Issues von GitHub mitkommen.
+
+## Die Evaluation
+
+<Compare
+  columns={["GitLab.com", "Codeberg"]}
+  rows={[
+    ["Betreiber",
+      "GitLab Inc., ein US-Unternehmen. GitLab selbst ist Open Core.",
+      "Codeberg e.V., ein gemeinnütziger Verein in Berlin, finanziert durch Mitglieder und Spenden. Er betreibt Forgejo, das freie Software ist."],
+    ["Standort",
+      "Auf Google Cloud, hinter Cloudflare.",
+      "Grösstenteils auf eigener Hardware in Berlin, Backups und Redundanz bei netcup und Hetzner."],
+    ["Private Repositories",
+      "Im Gratis-Tarif erlaubt, mit bis zu fünf Personen pro privatem Namespace und 10 GiB Speicher pro Projekt.",
+      "Nur für kleine persönliche Dinge wie Notizen und Konfigurationsdateien oder für Arbeit rund um Open-Source-Projekte. Rund 100 MB privater Inhalt für Leute, die zu freier Software beitragen."],
+    ["CI/CD",
+      "GitLab CI/CD ist eingebaut, mit 400 Compute-Minuten pro Monat im Gratis-Tarif.",
+      "Woodpecker CI nach einem Antrag, den Freiwillige prüfen, oder Forgejo Actions als eingeschränkte Alpha oder mit eigenem Runner."],
+    ["Umzug von GitHub",
+      "Eingebauter Import für Repositories, Issues, Merge Requests und Kommentare.",
+      "Migrationstool für Repositories mit Issues, Labels, Wiki, Releases und Meilensteinen."],
+    ["Gratis-Website-Hosting",
+      "Ja, mit GitLab Pages, in jedem Tarif gratis, auch im Gratis-Tarif. Websites laufen unter <code>name.gitlab.io</code> oder einer eigenen Domain mit automatischem HTTPS. Eine CI/CD-Pipeline baut und veröffentlicht die Website, sie braucht also CI-Minuten, und der Zugriff lässt sich auf Projektmitglieder beschränken.",
+      "Ja, mit Codeberg Pages, ebenfalls gratis. Websites laufen unter <code>name.codeberg.page</code> oder einer eigenen Domain, für einen Benutzer, eine Organisation oder ein einzelnes Repository. Kürzlich auf einen neuen Server umgezogen."],
+  ]}
+/>
+
+<Note>Stand November 2026, nach der Dokumentation und den Nutzungsbedingungen der Plattformen.</Note>
+
+## Was mir bisher auffällt
+
+Die Regeln von Codeberg passen gut zu öffentlichem Open-Source-Code, beschränken private Repositories aber auf kleine persönliche Dinge.
+Das zählt, weil das meiste, was ich umziehen würde, privat ist. GitLab hat keine solche Grenze, und ich nutze es bereits für das Bootcamp.
+Codeberg dagegen wird gemeinnützig und auf Hardware in Europa betrieben.
+Eine Website wie diese hier könnten beide gratis hosten.
+
+## Offene Fragen
+
+- Welche meiner Repositories müssen privat bleiben, welche könnten öffentlich sein?
+- Brauche ich gehostetes CI, oder reicht ein eigener Runner?
+- Soll diese Website mitkommen, auf GitLab Pages oder Codeberg Pages?
+- Soll auf GitHub ein schreibgeschützter Mirror bleiben, damit bestehende Links funktionieren?
+
+## Nächste Schritte
+
+- Alles auf GitHub auflisten und in privat und öffentlich einteilen
+- Ein Repository mit seinen Issues testweise auf beide Plattformen migrieren
+- Entscheiden, die Repositories umziehen und die Links anpassen

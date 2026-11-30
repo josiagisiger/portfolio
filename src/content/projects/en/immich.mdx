@@ -1,0 +1,42 @@
+---
+title: Self-hosted Immich photo server
+description: "Josia Gisiger's self-hosted Immich photo server: today's setup and the plan to rebuild it with Docker Compose on Swiss hosting."
+subtitle: "My own photo and video backup, a self-hosted alternative to Google Photos. It works, but it's out of date, so I'm rebuilding it properly."
+summary: "My own photo and video backup, a self-hosted alternative to Google Photos. It runs today, but on an outdated version, so I'm rebuilding it properly."
+tech: Docker Compose · Linux · cloud hosting
+group: free
+order: 2
+icon: photo
+status: { label: In progress }
+peek:
+  - "Today: Hetzner Cloud, Immich v2.2"
+  - "Next: Swiss hosting at Infomaniak, Docker Compose, TLS"
+  - Backups with an offsite copy and a real restore test
+facts:
+  - { label: Today, value: "Hetzner Cloud, Immich v2.2" }
+  - { label: Next, value: "Infomaniak, Docker Compose" }
+  - { label: Built with, value: "Linux, Docker Compose, cloud-init" }
+  - label: Also
+    value: 'Mini-project of the <a href="../cloud-native-bootcamp/">Cloud-native Bootcamp</a>'
+---
+
+## Why Immich
+
+Immich is an open-source photo and video platform with apps for phones and the browser.
+Running it myself means my photos stay on a server I control, and it gives me a real service to look after outside of work.
+
+## Today
+
+It runs on a Hetzner Cloud server that I set up by hand, on Immich v2.2, a full major version behind.
+
+## The plan
+
+<Steps items={[
+  ["Hosting", "Move to Swiss hosting at Infomaniak."],
+  ["Setup", "Docker Compose with an <code>.env</code> file and persistent volumes, plus cloud-init where it makes sense, so the server can be rebuilt from code."],
+  ["Access", "A reverse proxy with TLS, or access through a VPN, with only the necessary ports open."],
+  ["Phones", "Automatic backup from the Immich mobile app."],
+  ["Backups", "Database dumps and library backups with an offsite copy, plus a real restore test."],
+  ["Operations", "Upgrade to Immich v3, then keep an eye on container health and storage, with a plan for updates."],
+  ["Later", "Face recognition and smart search, hardware transcoding, external libraries, and accounts and shared albums for the family."],
+]} />

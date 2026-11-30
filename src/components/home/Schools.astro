@@ -1,0 +1,18 @@
+---
+import Rows from '../Rows.astro';
+import type { SiteContent } from '../../data/types';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { schools } = Astro.props.t;
+---
+
+<section id="schools" class="wrap block split">
+  <header>
+    <h2>{schools.title}</h2>
+    <p class="intro">{schools.intro}</p>
+  </header>
+  <Rows items={schools.items} />
+</section>

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './home/Hero.astro';
+import Work from './home/Work.astro';
+import Projects from './home/Projects.astro';
+import Setup from './home/Setup.astro';
+import Certificates from './home/Certificates.astro';
+import Schools from './home/Schools.astro';
+import Skills from './home/Skills.astro';
+import Outside from './home/Outside.astro';
+import Timeline from './home/Timeline.astro';
+import Contact from './home/Contact.astro';
+import { getContent } from '../data';
+import type { Locale } from '../i18n/routes';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getContent(lang);
+---
+
+<Base lang={lang} title={t.meta.title} description={t.meta.description} isHome>
+  <main id="top">
+    <Hero t={t} />
+    <Work t={t} />
+    <Projects lang={lang} t={t} />
+    <Setup t={t} />
+    <Certificates t={t} />
+    <Schools t={t} />
+    <Skills t={t} />
+    <Outside t={t} />
+    <Timeline t={t} />
+    <Contact t={t} />
+  </main>
+</Base>

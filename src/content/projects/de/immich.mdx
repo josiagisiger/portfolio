@@ -1,0 +1,42 @@
+---
+title: Selbst gehosteter Immich-Fotoserver
+description: "Der selbst gehostete Immich-Fotoserver von Josia Gisiger: das heutige Setup und der Plan für den Neuaufbau mit Docker Compose bei einem Schweizer Hoster."
+subtitle: Mein eigenes Foto- und Video-Backup als selbst gehostete Alternative zu Google Fotos. Er läuft, ist aber veraltet, deshalb baue ich ihn sauber neu auf.
+summary: Mein eigenes Foto- und Video-Backup als selbst gehostete Alternative zu Google Fotos. Er läuft bereits, aber auf einer veralteten Version, deshalb baue ich ihn sauber neu auf.
+tech: Docker Compose · Linux · Cloud-Hosting
+group: free
+order: 2
+icon: photo
+status: { label: In Arbeit }
+peek:
+  - "Heute: Hetzner Cloud, Immich v2.2"
+  - "Als Nächstes: Schweizer Hosting bei Infomaniak, Docker Compose, TLS"
+  - Backups mit Offsite-Kopie und echtem Restore-Test
+facts:
+  - { label: Heute, value: "Hetzner Cloud, Immich v2.2" }
+  - { label: Als Nächstes, value: "Infomaniak, Docker Compose" }
+  - { label: Technik, value: "Linux, Docker Compose, Cloud-init" }
+  - label: Ausserdem
+    value: 'Mini-Projekt des <a href="../cloud-native-bootcamp/">Cloud-native Bootcamps</a>'
+---
+
+## Warum Immich
+
+Immich ist eine Open-Source-Plattform für Fotos und Videos mit Apps fürs Handy und den Browser.
+Weil ich sie selbst betreibe, bleiben meine Fotos auf einem Server, den ich kontrolliere, und ich habe auch ausserhalb der Arbeit einen echten Service zu betreuen.
+
+## Heute
+
+Er läuft auf einem Hetzner-Cloud-Server, den ich von Hand eingerichtet habe, mit Immich v2.2, also eine ganze Hauptversion im Rückstand.
+
+## Der Plan
+
+<Steps items={[
+  ["Hosting", "Umzug zu Infomaniak, also zu Schweizer Hosting."],
+  ["Setup", "Docker Compose mit einer <code>.env</code>-Datei und persistenten Volumes, dazu Cloud-init, wo sinnvoll, damit sich der Server aus Code neu aufbauen lässt."],
+  ["Zugriff", "Ein Reverse Proxy mit TLS oder Zugriff über ein VPN, nur die nötigen Ports offen."],
+  ["Handy", "Automatisches Backup über die Immich-App."],
+  ["Backups", "Datenbank-Dumps und Backups der Bibliothek mit Offsite-Kopie und einem echten Restore-Test."],
+  ["Betrieb", "Update auf Immich v3, danach Container-Zustand und Speicher im Blick behalten, mit einem Plan für Updates."],
+  ["Später", "Gesichtserkennung und Smart Search, Hardware-Transcoding, externe Bibliotheken sowie Konten und geteilte Alben für die Familie."],
+]} />

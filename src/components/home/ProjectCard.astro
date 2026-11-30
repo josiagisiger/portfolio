@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from '../Icon.astro';
+import { href, projectPath, splitId } from '../../i18n/routes';
+import type { SiteContent } from '../../data/types';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  t: SiteContent;
+}
+
+const { entry, t } = Astro.props;
+const { lang, slug } = splitId(entry.id);
+const p = entry.data;
+// Shared names let supporting browsers morph the icon and title into the project page.
+const morph = (part: string) => (p.page ? `view-transition-name: ${part}-${slug}` : undefined);
+---
+
+<li id={p.anchor}>
+  <div class="p-head">
+    <span class="p-icon" style={morph('icon')}><Icon name={p.icon} /></span>
+    <h4 style={morph('title')}>{p.title}</h4>
+    {p.status && <span class:list={['status', { later: p.status.planned }]}>{p.status.label}</span>}
+  </div>
+  <p class="tech">{p.tech}</p>
+  <p>{p.summary}</p>
+  <details class="peek">
+    <summary>{t.projects.quickLook}<Icon name="chevron-down" /></summary>
+    <div class="peek-body">
+      <ul class="plan">
+        {p.peek.map((point) => <li>{point}</li>)}
+      </ul>
+    </div>
+  </details>
+  {
+    p.page && (
+      <a class="more" href={href(projectPath(lang, slug))}>
+        {t.projects.readMore}
+        <Icon name="arrow-right" />
+      </a>
+    )
+  }
+</li>
