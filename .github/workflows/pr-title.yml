@@ -4,19 +4,14 @@
 # release-please reads those commits to choose the next version and write the changelog. Pull
 # requests into main only carry releases, so their type is chore: `chore: release dev into main`,
 # or release-please's own `chore(main): release x.y.z`.
-#
-# A pull request that a workflow opens with GITHUB_TOKEN starts no workflows. release.yml starts
-# this one with workflow_dispatch on such a branch instead, and it looks the pull request up itself.
 name: PR title
 
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
-  workflow_dispatch:
 
 permissions:
   contents: read
-  pull-requests: read
 
 jobs:
   title:
@@ -25,21 +20,9 @@ jobs:
     steps:
       - name: Check the title
         env:
-          GH_TOKEN: ${{ github.token }}
           TITLE: ${{ github.event.pull_request.title }}
           BASE: ${{ github.event.pull_request.base.ref }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
-            pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$GITHUB_REF_NAME" --state open \
-              --json title,baseRefName --jq '.[0] // empty')
-            if [ -z "$pr" ]; then
-              echo "No open pull request from $GITHUB_REF_NAME, nothing to check."
-              exit 0
-            fi
-            TITLE=$(jq -r .title <<< "$pr")
-            BASE=$(jq -r .baseRefName <<< "$pr")
-          fi
-
           types='feat|fix|perf|revert|refactor|style|test|build|ci|docs|chore'
           pattern="^($types)(\([a-z0-9/-]+\))?(!)?: [^[:space:]]"
           if ! [[ $TITLE =~ $pattern ]]; then
