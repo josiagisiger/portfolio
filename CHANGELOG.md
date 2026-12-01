@@ -2,6 +2,18 @@
 
 From 2.0.0 on, [release-please](https://github.com/googleapis/release-please) writes this file from the commit titles on `main`.
 
+## [2.1.1](https://github.com/josiagisiger/portfolio/compare/v2.1.0...v2.1.1) (2026-12-01)
+
+
+### Documentation
+
+* drop the screenshots and the apprenticeship from the README ([#20](https://github.com/josiagisiger/portfolio/issues/20)) ([185ce47](https://github.com/josiagisiger/portfolio/commit/185ce474e8e2f235f818e9775b2de02f725add00))
+
+
+### Build and CI
+
+* approve the held checks on the bot's pull requests instead of dispatching them ([#21](https://github.com/josiagisiger/portfolio/issues/21)) ([1ff20b2](https://github.com/josiagisiger/portfolio/commit/1ff20b23a548147d086253f494748460b89369e2))
+
 ## [2.1.0](https://github.com/josiagisiger/portfolio/compare/v2.0.0...v2.1.0) (2026-12-01)
 
 
