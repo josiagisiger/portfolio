@@ -20,7 +20,6 @@ const de = {
     github: 'Code auf GitHub ansehen',
     glance: [
       { label: 'Aktuell', value: 'System Engineer, Julius Bär' },
-      { label: 'Ausbildung', value: 'ICT-Fachmann EFZ' },
       { label: 'Alter', value: '{age}' },
       { label: 'Wohnort', value: 'Oberrieden ZH' },
       { label: 'Sprachen', value: 'Deutsch, Englisch (C1)' },
@@ -30,7 +29,7 @@ const de = {
   },
   work: {
     title: 'Wo ich arbeite',
-    intro: 'Seit 2023 bin ich bei Julius Bär, zuerst als Lernender und heute als System Engineer.',
+    intro: 'Seit 2023 arbeite ich bei Julius Bär, heute als System Engineer in der Core Application Operation.',
     items: [
       {
         when: 'Aug. 2026 – heute',
