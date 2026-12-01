@@ -40,19 +40,22 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
+      # The pull request is read with jq, not fromJSON: a step's env is evaluated before its if,
+      # and fromJSON fails on the empty output of a run that opened no pull request.
       - name: Run the checks on the release pull request
         if: steps.release.outputs.prs_created == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          BRANCH: ${{ fromJSON(steps.release.outputs.pr).headBranchName }}
+          PR: ${{ steps.release.outputs.pr }}
         run: |
+          BRANCH=$(jq -r .headBranchName <<< "$PR")
           gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
           gh workflow run pr-title.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
 
       # The version bump and the changelog of a release exist on main only. dev is protected like
       # main, so they travel back through a pull request as well, one that merges itself once the
       # checks are green.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.release.outputs.release_created == 'true'
         with:
           fetch-depth: 0
