@@ -52,7 +52,7 @@ jobs:
       # The version bump and the changelog of a release exist on main only. dev is protected like
       # main, so they travel back through a pull request as well, one that merges itself once the
       # checks are green.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.release.outputs.release_created == 'true'
         with:
           fetch-depth: 0
