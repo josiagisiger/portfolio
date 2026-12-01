@@ -12,6 +12,9 @@ export const homePath = (lang: Locale) => (lang === 'en' ? '' : 'de/');
 export const projectPath = (lang: Locale, slug: string) =>
   lang === 'en' ? `projects/${slug}/` : `de/projekte/${slug}/`;
 
+/** Imprint, disclaimer and privacy, one page per language. */
+export const legalPath = (lang: Locale) => (lang === 'en' ? 'imprint/' : 'de/impressum/');
+
 /** Content collection ids look like "en/immich". */
 export const splitId = (id: string) => {
   const [lang, ...rest] = id.split('/');

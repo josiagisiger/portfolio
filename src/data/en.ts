@@ -214,13 +214,14 @@ const en = {
     email: 'Write to josia.gisiger@ik.me',
     linkedin: 'Send me a message on LinkedIn',
   },
-  footer: { source: 'Source code', builtWith: 'Built with Astro' },
+  footer: { source: 'Source code', builtWith: 'Built with Astro', imprint: 'Imprint' },
   projectPage: {
     back: 'All projects',
     next: 'Next project',
     status: 'Status',
     kinds: { school: 'School project', free: 'Free-time project' },
   },
+  legalPage: { back: 'Home page' },
   notFound: {
     title: 'Page not found',
     text: "This page doesn't exist, or it has moved.",
