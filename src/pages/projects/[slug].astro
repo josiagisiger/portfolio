@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectPage from '../../components/ProjectPage.astro';
+import { splitId } from '../../i18n/routes';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects', (e) => splitId(e.id).lang === 'en' && e.data.page);
+  return entries.map((entry) => ({ params: { slug: splitId(entry.id).slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<ProjectPage entry={entry} />

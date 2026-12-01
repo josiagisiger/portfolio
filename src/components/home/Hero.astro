@@ -1,0 +1,35 @@
+---
+import Icon from '../Icon.astro';
+import { ageOn, BIRTHDAY } from '../../data';
+import type { SiteContent } from '../../data/types';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { t } = Astro.props;
+const age = `<span data-born="${BIRTHDAY}">${ageOn(new Date())}</span>`;
+---
+
+<section class="hero wrap">
+  <div>
+    <h1>Josia Gisiger</h1>
+    <p class="subtitle">{t.hero.subtitle}</p>
+    <p class="hero-links">
+      <a class="btn btn-primary" href="mailto:josia.gisiger@ik.me"><Icon name="mail" />{t.hero.email}</a>
+      <a class="btn btn-ghost" href="https://github.com/josiagisiger" target="_blank" rel="noopener"
+        ><Icon name="brand-github" />{t.hero.github}</a
+      >
+    </p>
+  </div>
+  <dl class="glance">
+    {
+      t.hero.glance.map((g) => (
+        <div>
+          <dt>{g.label}</dt>
+          <dd set:html={g.value.replace('{age}', age)} />
+        </div>
+      ))
+    }
+  </dl>
+</section>

@@ -1,0 +1,73 @@
+---
+title: Moving my code to GitLab or Codeberg
+description: "Josia Gisiger's evaluation of moving private code from GitHub to GitLab or Codeberg: private repositories, CI, hosting and migration compared."
+subtitle: "My private code is on GitHub today. I'm evaluating a move to GitLab or Codeberg, and the project is still in the planning phase."
+summary: "My private code is on GitHub today. I'm evaluating a move to GitLab or Codeberg and comparing how each one handles private repositories, CI and migration."
+tech: Git · GitLab · Codeberg
+group: free
+order: 5
+icon: brand-git
+status: { label: Planning, planned: true }
+peek:
+  - "GitLab: private repos on the free tier, 400 CI minutes a month"
+  - "Codeberg: non-profit in Berlin, private repos only for small things"
+  - "Status: comparing, nothing moved yet"
+facts:
+  - { label: Today, value: GitHub }
+  - { label: Options, value: GitLab.com or Codeberg }
+  - label: Already using
+    value: 'GitLab for the <a href="../cloud-native-bootcamp/">Cloud-native Bootcamp</a>'
+---
+
+## The idea
+
+Before I move anything, I'm comparing the two platforms on the points that matter for personal, mostly private repositories:
+who runs the platform, what it allows for private code, CI, and how easily my repositories and issues come over from GitHub.
+
+## The evaluation
+
+<Compare
+  columns={["GitLab.com", "Codeberg"]}
+  rows={[
+    ["Run by",
+      "GitLab Inc., a US company. GitLab itself is open core.",
+      "Codeberg e.V., a non-profit association in Berlin funded by members and donations. It runs Forgejo, which is free software."],
+    ["Where it runs",
+      "On Google Cloud, behind Cloudflare.",
+      "Mostly on its own hardware in Berlin, with backups and redundancy at netcup and Hetzner."],
+    ["Private repositories",
+      "Allowed on the free tier, with up to five users per private namespace and 10 GiB of storage per project.",
+      "Only for small personal things like notes and config files, or work around open-source projects. Around 100 MB of private content for people who contribute to free software."],
+    ["CI/CD",
+      "GitLab CI/CD is built in, with 400 compute minutes a month on the free tier.",
+      "Woodpecker CI after a request that volunteers review, or Forgejo Actions in a limited alpha or with your own runner."],
+    ["Moving from GitHub",
+      "Built-in importer for repositories, issues, merge requests and comments.",
+      "Migration tool for repositories with issues, labels, wiki, releases and milestones."],
+    ["Free website hosting",
+      "Yes, with GitLab Pages, free on every tier including the free one. Sites run at <code>name.gitlab.io</code> or your own domain with automatic HTTPS. A CI/CD pipeline builds and publishes the site, so it uses CI minutes, and access can be limited to project members.",
+      "Yes, with Codeberg Pages, also free. Sites run at <code>name.codeberg.page</code> or your own domain, for a user, an organisation or a single repository. It recently moved to a new server."],
+  ]}
+/>
+
+<Note>As of November 2026, based on each platform's own documentation and terms of use.</Note>
+
+## What I've noticed so far
+
+Codeberg's rules fit public, open-source code well, but they limit private repositories to small personal things.
+That matters, because most of what I'd move is private. GitLab has no such limit, and I already use it for the bootcamp.
+Codeberg, on the other hand, is run as a non-profit on hardware in Europe.
+Both would also host a website like this one for free.
+
+## Open questions
+
+- Which of my repositories have to stay private, and which could be public?
+- Do I need hosted CI, or is my own runner enough?
+- Should this website move along, to GitLab Pages or Codeberg Pages?
+- Should GitHub keep a read-only mirror so existing links keep working?
+
+## Next steps
+
+- List everything on GitHub and sort it into private and public
+- Test-migrate one repository with its issues to each platform
+- Decide, move the repositories and update the links

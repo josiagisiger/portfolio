@@ -1,0 +1,18 @@
+---
+import type { SiteContent } from '../../data/types';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { setup } = Astro.props.t;
+---
+
+<section id="setup" class="wrap block split">
+  <header>
+    <h2>{setup.title}</h2>
+  </header>
+  <div class="prose">
+    {setup.paragraphs.map((p) => <p set:html={p} />)}
+  </div>
+</section>

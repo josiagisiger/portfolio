@@ -1,0 +1,31 @@
+---
+import Icon from '../Icon.astro';
+import type { SiteContent } from '../../data/types';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { skills } = Astro.props.t;
+---
+
+<section id="skills" class="wrap block">
+  <h2>{skills.title}</h2>
+  <div class="skills">
+    {
+      skills.groups.map((group) => (
+        <div>
+          <h3>
+            <Icon name={group.icon} />
+            {group.title}
+          </h3>
+          <ul>
+            {group.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>

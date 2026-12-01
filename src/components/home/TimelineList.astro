@@ -1,0 +1,36 @@
+---
+import Tag from '../Tag.astro';
+import type { Kind, TimelineItem } from '../../data/types';
+
+interface Props {
+  items: TimelineItem[];
+  labels: Record<Kind, string>;
+}
+
+const { items, labels } = Astro.props;
+---
+
+<ol class="rows timeline">
+  {
+    items.map((item) => (
+      <li>
+        <p class="when">{item.when}</p>
+        <p class="kind">
+          <Tag kind={item.kind} label={labels[item.kind]} />
+        </p>
+        <div>
+          {item.title && <h4>{item.title}</h4>}
+          {item.where && <p class="where">{item.where}</p>}
+          <p set:html={item.text} />
+          {item.list && (
+            <ul class="plan">
+              {item.list.map((entry) => (
+                <li>{entry}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>

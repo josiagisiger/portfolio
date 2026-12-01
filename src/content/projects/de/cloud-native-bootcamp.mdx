@@ -1,0 +1,73 @@
+---
+title: Cloud-native Bootcamp
+description: "Die Arbeit von Josia Gisiger im Cloud-native Bootcamp der TBZ: AWS, Docker und Container in den Modulen 346 und 169."
+subtitle: Ein Zusatzkurs der TBZ zu Cloud, DevOps und Containern, in dem ich die praktischen Aufgaben zweier Module auf AWS umgesetzt habe.
+summary: Ein Zusatzkurs der TBZ zu Cloud und Containern. Mit zwei Klassenkameraden habe ich alles von Load Balancing auf AWS bis zu einem Docker Swarm mit fünf Nodes und Monitoring aufgebaut und dokumentiert.
+tech: AWS · Docker · GitLab · Feb. – Juli 2026
+group: school
+order: 1
+icon: cloud-computing
+peek:
+  - "AWS: VPC, Load Balancer mit Auto Scaling, Client-VPN"
+  - "Container: Docker Compose und ein Docker Swarm mit fünf Nodes"
+  - "Monitoring und Sicherheit: Prometheus, Grafana, Trivy"
+  - Zertifikate für die Module 346 und 169
+facts:
+  - { label: Zeitraum, value: Feb. – Juli 2026 }
+  - { label: Schule, value: TBZ Technische Berufsschule Zürich }
+  - { label: Team, value: Zwei Klassenkameraden und ich }
+  - { label: Technik, value: "AWS, Docker, Podman, GitLab" }
+  - { label: Ergebnis, value: Zertifikate für die Module 346 und 169 }
+  - label: Doku
+    value: '<a href="https://gitlab.com/jogi_gl/cloud-native-bootcamp" target="_blank" rel="noopener">Auf GitLab lesen</a>'
+---
+
+## Der Kurs
+
+Der *Vorkurs Cloud-native, DevOps und Container* ist ein Zusatzkurs, den die TBZ ICT-Lernenden im dritten Lehrjahr anbietet.
+Er umfasst zwei Module aus dem Bildungsplan Informatiker/in EFZ Plattformentwicklung, die nicht zu meiner eigenen Lehre gehören.
+
+Jedes Modul wurde mit Kompetenznachweisen (KN) geprüft: praktische Aufgaben, die wir umgesetzt, in GitLab dokumentiert
+und danach im Fachgespräch mit dem Coach erklärt haben.
+
+## Einstieg
+
+Vor den Modulen: Git und GitLab für die Dokumentation, Linux-Grundlagen und SSH. Wir haben uns über ein Gateway mit einer Laborumgebung verbunden,
+mit Schlüsselpaaren, `ssh-agent`, `scp` und lokalem Port Forwarding gearbeitet und danach unsere ersten EC2-Instanzen gestartet:
+einen Windows Server per RDP und einen RHEL-Server per SSH.
+
+## Modul 346: Cloud-Lösungen
+
+Cloud-Lösungen planen und auf AWS umsetzen.
+
+<Steps items={[
+  ["KN01 · Kosten", "Preismodelle und Total Cost of Ownership, Vergleich von AWS, Azure und GCP."],
+  ["KN02 · Erste Services", "EC2 und S3, danach ein Webserver mit Datenbank, von Hand eingerichtet."],
+  ["KN03 · Cloud-init", "Das gleiche Setup automatisiert mit Cloud-init und aufgeteilt auf einen Web- und einen Datenbankserver."],
+  ["KN04 · Speicher", "Block-, Objekt- und Dateispeicher mit EBS, S3 und EFS."],
+  ["KN05 · Netzwerk", "Eine eigene VPC für die Instanzen."],
+  ["KN06 · Hochverfügbarkeit", "Ein Application Load Balancer mit Auto Scaling."],
+  ["KN07 · Backups", "Volumes, Snapshots und Maschinen-Images (AMIs)."],
+  ["KN08 · Client-VPN", "Ein Client-VPN mit gegenseitiger Zertifikats-Authentifizierung, danach RDP auf eine Windows-Instanz ohne öffentliche Adresse."],
+]} />
+
+<More href="https://modulbaukasten.ch/Module/346_1_Cloud%20L%C3%B6sungen%20konzipieren%20und%20realisieren.pdf">Modulbeschreibung (PDF)</More>
+
+## Modul 169: Container
+
+Services in Containern betreiben, vom ersten `docker run` bis zum überwachten Cluster.
+
+<Steps items={[
+  ["KN01 · Grundlagen", "Wie Container funktionieren und das Einrichten der Umgebung."],
+  ["KN02 · Erste Container", "Docker und Podman auf EC2."],
+  ["KN03 · Images", "Instanzen mit Cloud-init, OCI-Images, Volumes und Netzwerke sowie eigene Images mit <code>docker commit</code> und Dockerfiles."],
+  ["KN04 · Orchestrierung", "Images in eine Registry pushen, Docker Compose und ein Docker Swarm mit fünf Nodes, imperativ und deklarativ."],
+  ["KN05 · Betrieb und Sicherheit", "Logs, Monitoring mit Prometheus, Grafana, cAdvisor, Node Exporter und Alertmanager, Image-Scans mit Trivy, AppArmor und Least Privilege."],
+]} />
+
+<More href="https://modulbaukasten.ch/Module/169_1_.pdf">Modulbeschreibung (PDF)</More>
+
+## Mini-Projekt
+
+Zum Abschluss gibt es ein freiwilliges Mini-Projekt. Meines ist der Neuaufbau meines [Immich-Fotoservers](../immich/)
+mit dem, was ich hier gelernt habe: Container, Cloud-init, Backups und Monitoring.

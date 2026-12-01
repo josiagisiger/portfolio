@@ -1,0 +1,73 @@
+---
+title: Cloud-native Bootcamp
+description: "Josia Gisiger's work in the TBZ Cloud-native Bootcamp: AWS, Docker and containers in modules 346 and 169."
+subtitle: An extra course at TBZ on cloud, DevOps and containers, where I worked through two modules of hands-on tasks on AWS.
+summary: An extra course at TBZ on cloud and containers. With two classmates I built and documented everything from load balancing on AWS to a five-node Docker Swarm with monitoring.
+tech: AWS · Docker · GitLab · Feb – Jul 2026
+group: school
+order: 1
+icon: cloud-computing
+peek:
+  - "AWS: VPC, load balancer with auto scaling, client VPN"
+  - "Containers: Docker Compose and a five-node Docker Swarm"
+  - "Monitoring and security: Prometheus, Grafana, Trivy"
+  - Certificates for modules 346 and 169
+facts:
+  - { label: When, value: Feb – Jul 2026 }
+  - { label: Where, value: TBZ Technische Berufsschule Zürich }
+  - { label: Team, value: Two classmates and me }
+  - { label: Built with, value: "AWS, Docker, Podman, GitLab" }
+  - { label: Result, value: Certificates for modules 346 and 169 }
+  - label: Docs
+    value: '<a href="https://gitlab.com/jogi_gl/cloud-native-bootcamp" target="_blank" rel="noopener">Read them on GitLab</a>'
+---
+
+## The course
+
+The *Vorkurs Cloud-native, DevOps und Container* is an extra course that TBZ offers to ICT apprentices in their third year.
+It covers two modules from the Informatiker/in EFZ Plattformentwicklung curriculum, which aren't part of my own apprenticeship.
+
+Each module was assessed through competence checks (*Kompetenznachweise*, KN): hands-on tasks that we built,
+documented in GitLab and then explained to the coach in a technical discussion.
+
+## Getting started
+
+Before the modules: Git and GitLab for the documentation, Linux basics, and SSH. We connected to a lab environment through a gateway,
+worked with key pairs, `ssh-agent`, `scp` and local port forwarding, and then started our first EC2 instances:
+a Windows Server over RDP and a RHEL server over SSH.
+
+## Module 346: cloud solutions
+
+Planning cloud solutions and building them on AWS.
+
+<Steps items={[
+  ["KN01 · Costs", "Pricing and total cost of ownership, comparing AWS, Azure and GCP."],
+  ["KN02 · First services", "EC2 and S3, then a web server with a database, set up by hand."],
+  ["KN03 · Cloud-init", "The same setup automated with cloud-init and split into a web and a database server."],
+  ["KN04 · Storage", "Block, object and file storage with EBS, S3 and EFS."],
+  ["KN05 · Networking", "A custom VPC for the instances."],
+  ["KN06 · High availability", "An Application Load Balancer with auto scaling."],
+  ["KN07 · Backups", "Volumes, snapshots and machine images (AMIs)."],
+  ["KN08 · Client VPN", "A client VPN with mutual certificate authentication, then RDP to a Windows instance that has no public address."],
+]} />
+
+<More href="https://modulbaukasten.ch/Module/346_1_Cloud%20L%C3%B6sungen%20konzipieren%20und%20realisieren.pdf">Module description (PDF)</More>
+
+## Module 169: containers
+
+Running services in containers, from the first `docker run` to a monitored cluster.
+
+<Steps items={[
+  ["KN01 · Basics", "How containers work, and setting up the environment."],
+  ["KN02 · First containers", "Docker and Podman on EC2."],
+  ["KN03 · Images", "Instances set up with cloud-init, OCI images, volumes and networks, and building images with <code>docker commit</code> and Dockerfiles."],
+  ["KN04 · Orchestration", "Pushing images to a registry, Docker Compose, and a five-node Docker Swarm, both imperative and declarative."],
+  ["KN05 · Operations and security", "Logs, monitoring with Prometheus, Grafana, cAdvisor, Node Exporter and Alertmanager, image scans with Trivy, AppArmor, and least privilege."],
+]} />
+
+<More href="https://modulbaukasten.ch/Module/169_1_.pdf">Module description (PDF)</More>
+
+## Mini-project
+
+The course ends with an optional mini-project. Mine is rebuilding my [Immich photo server](../immich/)
+with what I learned here: containers, cloud-init, backups and monitoring.

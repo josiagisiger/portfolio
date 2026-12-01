@@ -1,0 +1,87 @@
+---
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '../styles/global.css';
+import { getContent } from '../data';
+import { href, homePath, locales, type Locale } from '../i18n/routes';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  /** This page's path in each language, relative to the site base. Defaults to the home pages. */
+  alternates?: Record<Locale, string>;
+  /** On the home page the menu jumps to sections of the same page. */
+  isHome?: boolean;
+}
+
+const { lang, title, description, isHome = false } = Astro.props;
+const alternates = Astro.props.alternates ?? { en: homePath('en'), de: homePath('de') };
+const t = getContent(lang);
+const home = href(homePath(lang));
+const absolute = (path: string) => new URL(href(path), Astro.site).href;
+
+const nav = [
+  ['work', t.nav.work],
+  ['projects', t.nav.projects],
+  ['certificates', t.nav.certificates],
+  ['timeline', t.nav.timeline],
+  ['contact', t.nav.contact],
+] as const;
+const ext = { target: '_blank', rel: 'noopener' };
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={absolute(alternates[lang])} />
+    {locales.map((l) => <link rel="alternate" hreflang={l} href={absolute(alternates[l])} />)}
+    <link rel="icon" href={href('assets/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={href('sitemap-index.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={absolute(alternates[lang])} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_CH' : 'en_GB'} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <header class="site-head">
+      <div class="wrap head-inner">
+        <a class="name" href={isHome ? '#top' : home}>Josia Gisiger</a>
+        <nav aria-label={t.nav.label}>
+          {nav.map(([id, label]) => <a href={isHome ? `#${id}` : `${home}#${id}`}>{label}</a>)}
+        </nav>
+        <div class="lang" aria-label={t.nav.language}>
+          {
+            locales.map((l) =>
+              l === lang ? (
+                <a href={href(alternates[l])} aria-current="page">{l.toUpperCase()}</a>
+              ) : (
+                <a href={href(alternates[l])} hreflang={l} lang={l}>{l.toUpperCase()}</a>
+              ),
+            )
+          }
+        </div>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="wrap footer">
+      <!-- prettier-ignore -->
+      <p>© {new Date().getFullYear()} Josia Gisiger · <a href="https://github.com/josiagisiger" {...ext}>GitHub</a> · <a href="https://www.linkedin.com/in/josia-gisiger/" {...ext}>LinkedIn</a> · <a href="https://github.com/josiagisiger/portfolio" {...ext}>{t.footer.source}</a> · {t.footer.builtWith}</p>
+    </footer>
+
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

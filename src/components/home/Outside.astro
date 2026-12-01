@@ -1,0 +1,28 @@
+---
+import Icon from '../Icon.astro';
+import type { SiteContent } from '../../data/types';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { outside } = Astro.props.t;
+---
+
+<section id="outside" class="wrap block">
+  <h2>{outside.title}</h2>
+  <div class="outside">
+    {
+      outside.items.map((item) => (
+        <div>
+          <h3>
+            <Icon name={item.icon} />
+            {item.title}
+          </h3>
+          <p class="where">{item.since}</p>
+          <p set:html={item.text} />
+        </div>
+      ))
+    }
+  </div>
+</section>

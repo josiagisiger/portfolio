@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { getContent } from '../data';
+import { href, homePath, locales } from '../i18n/routes';
+
+// GitHub Pages serves this for any unknown address, so it speaks both languages.
+---
+
+<Base lang="en" title="404 · Josia Gisiger" description={getContent('en').notFound.text}>
+  <main id="top" class="wrap not-found">
+    <p class="when">404</p>
+    {
+      locales.map((lang) => {
+        const t = getContent(lang).notFound;
+        return (
+          <section lang={lang}>
+            <h1>{t.title}</h1>
+            <p class="subtitle">{t.text}</p>
+            <p>
+              <a class="btn btn-primary" href={href(homePath(lang))}>{t.home}</a>
+            </p>
+          </section>
+        );
+      })
+    }
+  </main>
+</Base>

@@ -1,0 +1,43 @@
+---
+import type { SiteContent } from '../../data/types';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { certificates: c } = Astro.props.t;
+---
+
+<section id="certificates" class="wrap block split">
+  <header>
+    <h2>{c.title}</h2>
+    <p class="intro">{c.intro}</p>
+    <p class="certs-actions">
+      <button type="button" class="btn btn-ghost btn-small" data-toggle-all data-open={c.openAll} data-close={c.closeAll} hidden>
+        {c.openAll}
+      </button>
+    </p>
+  </header>
+  <div class="certs">
+    {
+      c.items.map((item) => (
+        <details>
+          <summary>
+            <span class="c-name">{item.name}</span>
+            <span class="c-meta">{item.meta}</span>
+          </summary>
+          <div class="c-body">
+            {item.body.map((p) => (
+              <p set:html={p} />
+            ))}
+            {item.link && (
+              <a class="more" href={item.link.href} target="_blank" rel="noopener">
+                {item.link.label}
+              </a>
+            )}
+          </div>
+        </details>
+      ))
+    }
+  </div>
+</section>
