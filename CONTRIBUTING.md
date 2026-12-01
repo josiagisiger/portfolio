@@ -8,7 +8,7 @@ A personal site, run like a team project: every change goes through a pull reque
 - `dev` collects the changes for the next release.
 - Work happens on short branches off `dev`, named after the change: `feat/code-move-page`, `fix/footer-link`, `docs/readme`.
 
-Rulesets protect `main` and `dev` alike: no direct pushes, no force pushes, no deleting, and a pull request merges only when `Check and build` and `Conventional PR title` are green.
+Rulesets protect `main` and `dev` alike: no direct pushes, no force pushes, no deleting, and a pull request merges only when `Check and build`, `Accessibility` and `Conventional PR title` are green.
 
 ## Pull request titles
 

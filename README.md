@@ -13,7 +13,7 @@ Personal website of Josia Gisiger, hosted with GitHub Pages:
 - Project pages are MDX files in a content collection; their frontmatter is checked against a schema (`src/content.config.ts`).
 - All other text lives in typed data files (`src/data/en.ts`, `src/data/de.ts`). Both must fill the same `SiteContent` type, so a missing translation fails the type check.
 - Fonts are self-hosted through Fontsource, icons come from [Tabler Icons](https://tabler.io/icons) (MIT License) as a sprite in `public/assets/icons.svg`.
-- A GitHub Actions workflow (`.github/workflows/deploy.yml`) type-checks, builds and link-checks every pull request, and deploys `main` to GitHub Pages.
+- A GitHub Actions workflow (`.github/workflows/deploy.yml`) type-checks, builds, link-checks and accessibility-checks every pull request, and deploys `main` to GitHub Pages.
 - Pull request titles are [conventional commits](https://www.conventionalcommits.org/). [release-please](https://github.com/googleapis/release-please) turns them into versions, [release notes](CHANGELOG.md) and GitHub releases. Dependabot keeps the dependencies current.
 
 ## Structure
@@ -38,6 +38,7 @@ npm run dev          # local server at http://localhost:4321/portfolio/
 npm run check        # TypeScript and Astro diagnostics
 npm run build        # static site in dist/
 npm run test:links   # every internal link and anchor in dist/
+npm run test:a11y    # every page through pa11y-ci and axe (WCAG 2 AA)
 ```
 
 Changes go through pull requests into `dev`, titled like `feat(projects): add the code move page`. A release merges `dev` into `main` as `chore: release dev into main`, and only that changes the live site.
