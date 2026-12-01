@@ -45,32 +45,6 @@ Every change goes through a pull request into `dev`, and it only merges when thr
 
 `dev` goes to `main` in bundles of several changes. [release-please](https://github.com/googleapis/release-please) turns the titles into versions, [release notes](CHANGELOG.md) and [GitHub releases](https://github.com/josiagisiger/portfolio/releases), and Dependabot keeps the dependencies current. [CONTRIBUTING.md](CONTRIBUTING.md) has the details.
 
-## Structure
-
-```
-src/
-  content/projects/{en,de}/*.mdx   project pages and project cards
-  content/legal/{en,de}.md         imprint, disclaimer and privacy
-  data/{en,de}.ts                  texts of the home page
-  components/                      sections, cards and MDX components
-  layouts/Base.astro               page frame: head, header, footer
-  plugins/rehype.ts                turns ## headings into two-column sections, opens external links in a new tab
-  scripts/site.ts                  folding sections, timeline filter, scroll effects
-  styles/global.css
-scripts/                           link and accessibility checks
-```
-
-## Run it locally
-
-```sh
-npm install
-npm run dev          # local server at http://localhost:4321/portfolio/
-npm run check        # TypeScript and Astro diagnostics
-npm run build        # static site in dist/
-npm run test:links   # every internal link and anchor in dist/
-npm run test:a11y    # every page through pa11y-ci and axe (WCAG 2 AA)
-```
-
 ## Rights
 
 The texts, images, design and code belong to Josia Gisiger. The source is public so it can be read, not licensed for reuse. Tabler Icons (MIT) and the two fonts (SIL Open Font License 1.1) keep their own licences. The [imprint](https://josiagisiger.github.io/portfolio/imprint/) has the rest.
