@@ -2,6 +2,24 @@
 
 From 2.0.0 on, [release-please](https://github.com/googleapis/release-please) writes this file from the commit titles on `main`.
 
+## [2.2.0](https://github.com/josiagisiger/portfolio/compare/v2.1.1...v2.2.0) (2026-12-01)
+
+
+### Features
+
+* **design:** set headings in IBM Plex Mono instead of Source Serif 4 ([#26](https://github.com/josiagisiger/portfolio/issues/26)) ([0ae0ab9](https://github.com/josiagisiger/portfolio/commit/0ae0ab99f2fb9414b33e3a47eb870f94899ffd5f))
+
+
+### Bug Fixes
+
+* **design:** give the favicon a hashed address so browsers drop the old JG icon ([#25](https://github.com/josiagisiger/portfolio/issues/25)) ([73249b9](https://github.com/josiagisiger/portfolio/commit/73249b9f07b18b7b4b72c9b0ca04a60f8cabe8c6))
+* **home:** leave the apprenticeship out of the overview ([#19](https://github.com/josiagisiger/portfolio/issues/19)) ([717b0dd](https://github.com/josiagisiger/portfolio/commit/717b0dd15fb53c7b3ace7a635cfab1c7b30ce592))
+
+
+### Documentation
+
+* drop the structure and local build sections from the README ([#27](https://github.com/josiagisiger/portfolio/issues/27)) ([2e8b1c1](https://github.com/josiagisiger/portfolio/commit/2e8b1c162a3026ad4167756a03d0d6afa68382d0))
+
 ## [2.1.1](https://github.com/josiagisiger/portfolio/compare/v2.1.0...v2.1.1) (2026-12-01)
 
 
