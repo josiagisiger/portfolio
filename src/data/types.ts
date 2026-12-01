@@ -58,7 +58,8 @@ export interface SiteContent {
     past: TimelineItem[];
   };
   contact: { title: string; lead: string; email: string; linkedin: string };
-  footer: { source: string; builtWith: string };
+  footer: { source: string; builtWith: string; imprint: string };
   projectPage: { back: string; next: string; status: string; kinds: Record<'school' | 'free', string> };
+  legalPage: { back: string };
   notFound: { title: string; text: string; home: string };
 }

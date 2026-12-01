@@ -30,4 +30,16 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+// Imprint, disclaimer and privacy: src/content/legal/<en|de>.md
+const legal = defineCollection({
+  loader: glob({ base: './src/content/legal', pattern: '*.md' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    subtitle: z.string(),
+    /** Who runs the site, next to the title; values may contain inline HTML. */
+    facts: z.array(z.object({ label: z.string(), value: z.string() })).min(1),
+  }),
+});
+
+export const collections = { projects, legal };

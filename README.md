@@ -21,6 +21,7 @@ Personal website of Josia Gisiger, hosted with GitHub Pages:
 ```
 src/
   content/projects/{en,de}/*.mdx   project pages and project cards
+  content/legal/{en,de}.md         imprint, disclaimer and privacy
   data/{en,de}.ts                  texts of the home page
   components/                      sections, cards and MDX components
   layouts/Base.astro               page frame: head, header, footer

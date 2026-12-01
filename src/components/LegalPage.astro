@@ -1,0 +1,48 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { getContent } from '../data';
+import { homePath, href, legalPath, type Locale } from '../i18n/routes';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getContent(lang);
+const entry = (await getEntry('legal', lang))!;
+const p = entry.data;
+const { Content } = await render(entry);
+---
+
+<Base
+  lang={lang}
+  title={`${p.title} · Josia Gisiger`}
+  description={p.description}
+  alternates={{ en: legalPath('en'), de: legalPath('de') }}
+>
+  <main id="top" class="wrap">
+    <a class="back" href={href(homePath(lang))}><Icon name="arrow-left" />{t.legalPage.back}</a>
+    <header class="page-head">
+      <div>
+        <h1>{p.title}</h1>
+        <p class="subtitle">{p.subtitle}</p>
+      </div>
+      <dl class="glance">
+        {
+          p.facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd set:html={f.value} />
+            </div>
+          ))
+        }
+      </dl>
+    </header>
+
+    <div class="page-body">
+      <Content />
+    </div>
+  </main>
+</Base>
