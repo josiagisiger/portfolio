@@ -2,6 +2,13 @@
 
 From 2.0.0 on, [release-please](https://github.com/googleapis/release-please) writes this file from the commit titles on `main`.
 
+## [2.3.0](https://github.com/josiagisiger/portfolio/compare/v2.2.0...v2.3.0) (2026-12-01)
+
+
+### Features
+
+* **home:** add a free-time page about Cevi, the fire brigade and other hobbies ([#31](https://github.com/josiagisiger/portfolio/issues/31)) ([56afbcb](https://github.com/josiagisiger/portfolio/commit/56afbcb143a561826de5bdf1541c46dedea393c4))
+
 ## [2.2.0](https://github.com/josiagisiger/portfolio/compare/v2.1.1...v2.2.0) (2026-12-01)
 
 
