@@ -1,0 +1,94 @@
+# Versions are decided at release time, not per merge.
+#
+# Every merge into main lands in one open release pull request that release-please keeps up to
+# date: it raises the version in package.json from the conventional commit titles since the last
+# release (fix: a patch, feat: a minor, a ! a major) and writes CHANGELOG.md. Merging that pull
+# request tags the release and publishes it on GitHub. The site itself deploys on every merge into
+# main (deploy.yml); a release gives that state a version and release notes.
+#
+# Everything here runs on GITHUB_TOKEN, so it needs no personal token. A pull request that
+# GITHUB_TOKEN opens or updates starts no workflows, and the checks main and dev require would
+# never report on it. workflow_dispatch is the one event it may start, so this workflow starts
+# those checks on the pull request's branch itself.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release Please
+    runs-on: ubuntu-latest
+    steps:
+      # Pinned to the commit behind v5.0.0: this step can write to the repository.
+      - id: release
+        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+      - name: Run the checks on the release pull request
+        if: steps.release.outputs.prs_created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ fromJSON(steps.release.outputs.pr).headBranchName }}
+        run: |
+          gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+          gh workflow run pr-title.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+
+      # The version bump and the changelog of a release exist on main only. dev is protected like
+      # main, so they travel back through a pull request as well, one that merges itself once the
+      # checks are green.
+      - uses: actions/checkout@v4
+        if: steps.release.outputs.release_created == 'true'
+        with:
+          fetch-depth: 0
+
+      - name: Merge main back into dev
+        if: steps.release.outputs.release_created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+          BRANCH: chore/merge-main-into-dev
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --no-tags origin main dev
+
+          if git merge-base --is-ancestor origin/main origin/dev; then
+            echo "dev already contains main, nothing to merge back."
+            exit 0
+          fi
+
+          # Always start again from dev. main holds every earlier release, so a merge back that is
+          # still open is simply replaced by this one.
+          title="chore: merge main back into dev after $TAG"
+          git checkout -B "$BRANCH" origin/dev
+          if ! git merge --no-ff --no-edit -m "$title" origin/main; then
+            git merge --abort || true
+            echo "::error::main does not merge into dev cleanly. Resolve it on a branch by hand."
+            exit 1
+          fi
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+
+          if [ -z "$(gh pr list --head "$BRANCH" --base dev --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base dev --head "$BRANCH" --title "$title" --body "Carries the version bump and the changelog of $TAG from \`main\` back onto \`dev\`.
+
+          Opened by \`.github/workflows/release.yml\`. It merges itself once the checks are green; if a check fails, merge it by hand."
+          else
+            gh pr edit "$BRANCH" --title "$title"
+          fi
+
+          gh workflow run deploy.yml --ref "$BRANCH"
+          gh workflow run pr-title.yml --ref "$BRANCH"
+          gh pr merge "$BRANCH" --auto --merge || echo "::warning::Could not turn on auto-merge. Merge the pull request by hand."
