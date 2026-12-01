@@ -13,6 +13,7 @@ From 2.0.0 on, [release-please](https://github.com/googleapis/release-please) wr
 ### Bug Fixes
 
 * **design:** give the favicon a hashed address so browsers drop the old JG icon ([#25](https://github.com/josiagisiger/portfolio/issues/25)) ([73249b9](https://github.com/josiagisiger/portfolio/commit/73249b9f07b18b7b4b72c9b0ca04a60f8cabe8c6))
+* **home:** leave the apprenticeship out of the overview ([#19](https://github.com/josiagisiger/portfolio/issues/19)) ([717b0dd](https://github.com/josiagisiger/portfolio/commit/717b0dd15fb53c7b3ace7a635cfab1c7b30ce592))
 
 
 ### Documentation
