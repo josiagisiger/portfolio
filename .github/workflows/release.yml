@@ -6,10 +6,10 @@
 # request tags the release and publishes it on GitHub. The site itself deploys on every merge into
 # main (deploy.yml); a release gives that state a version and release notes.
 #
-# Everything here runs on GITHUB_TOKEN, so it needs no personal token. A pull request that
-# GITHUB_TOKEN opens or updates starts no workflows, and the checks main and dev require would
-# never report on it. workflow_dispatch is the one event it may start, so this workflow starts
-# those checks on the pull request's branch itself.
+# Everything here runs on GITHUB_TOKEN, so it needs no personal token. The pull requests it opens
+# start their checks, but GitHub holds those runs for approval while github-actions[bot] counts as
+# a first-time contributor, and main and dev need them to report. This workflow approves them
+# (.github/scripts/approve-held-runs.sh).
 name: Release
 
 on:
@@ -33,6 +33,11 @@ jobs:
     name: Release Please
     runs-on: ubuntu-latest
     steps:
+      # For the approval script, and for the merge back into dev.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
       # Pinned to the commit behind v5.0.0: this step can write to the repository.
       - id: release
         uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
@@ -42,24 +47,16 @@ jobs:
 
       # The pull request is read with jq, not fromJSON: a step's env is evaluated before its if,
       # and fromJSON fails on the empty output of a run that opened no pull request.
-      - name: Run the checks on the release pull request
+      - name: Approve the checks on the release pull request
         if: steps.release.outputs.prs_created == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ steps.release.outputs.pr }}
-        run: |
-          BRANCH=$(jq -r .headBranchName <<< "$PR")
-          gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
-          gh workflow run pr-title.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+        run: .github/scripts/approve-held-runs.sh "$(jq -r .headBranchName <<< "$PR")"
 
       # The version bump and the changelog of a release exist on main only. dev is protected like
       # main, so they travel back through a pull request as well, one that merges itself once the
       # checks are green.
-      - uses: actions/checkout@v7
-        if: steps.release.outputs.release_created == 'true'
-        with:
-          fetch-depth: 0
-
       - name: Merge main back into dev
         if: steps.release.outputs.release_created == 'true'
         env:
@@ -94,7 +91,6 @@ jobs:
           else
             gh pr edit "$BRANCH" --title "$title"
           fi
+          .github/scripts/approve-held-runs.sh "$BRANCH"
 
-          gh workflow run deploy.yml --ref "$BRANCH"
-          gh workflow run pr-title.yml --ref "$BRANCH"
           gh pr merge "$BRANCH" --auto --merge || echo "::warning::Could not turn on auto-merge. Merge the pull request by hand."

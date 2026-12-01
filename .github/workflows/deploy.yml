@@ -1,8 +1,8 @@
 # Checks and builds every pull request, and deploys main to GitHub Pages.
 #
 # It runs on every pull request, whatever its base: main and dev both require "Check and build",
-# and a required check that never reports leaves a pull request pending forever. Release pull
-# requests opened by a workflow start it with workflow_dispatch instead (see release.yml).
+# and a required check that never reports leaves a pull request pending forever. On pull requests
+# that release.yml opens, it approves the runs GitHub holds for its bot.
 name: Build and deploy
 
 on:
