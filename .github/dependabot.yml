@@ -1,0 +1,29 @@
+# Weekly dependency updates, opened against dev like every other change. Their titles are
+# conventional too: chore(deps) and chore(deps-dev) for npm packages, which release-please lists
+# under Dependencies and releases as a patch, and ci(deps) for the workflow actions, which
+# release nothing.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      npm:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        patterns: ['*']

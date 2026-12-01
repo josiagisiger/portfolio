@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "node",
+  "include-component-in-tag": false,
+  "include-v-in-tag": true,
+  "bootstrap-sha": "6f9d0fe3a005cd5309b7efa054ff4fed037738f7",
+  "changelog-sections": [
+    { "type": "feat", "section": "Features" },
+    { "type": "fix", "section": "Bug Fixes" },
+    { "type": "perf", "section": "Performance" },
+    { "type": "revert", "section": "Reverts" },
+    { "type": "chore", "scope": "deps", "section": "Dependencies" },
+    { "type": "chore", "scope": "deps-dev", "section": "Dependencies" }
+  ],
+  "packages": {
+    ".": {}
+  }
+}
