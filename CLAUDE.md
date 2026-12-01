@@ -7,7 +7,7 @@ Josia Gisiger's portfolio: Astro and TypeScript, deployed to GitHub Pages. [READ
 1. **Branch** off a freshly pulled `dev`, named after the change: `feat/…`, `fix/…`, `docs/…`, `ci/…`, `chore/…`. Never commit to `dev` or `main` directly; their rulesets refuse it anyway.
 2. **Build the change.**
    - A larger feature, such as a new section or page type: `/feature-dev` (explore the code, design, then build).
-   - Layout, styling and motion: the `frontend-design` skill. For contrast, focus order and labels, the design plugin's `accessibility-review`; for wording on buttons and headings, its `ux-copy`. To try out variants before choosing one, `playground`.
+   - Layout, styling and motion: the `frontend-design` skill. To try out variants before choosing one, `playground`.
    - Text on the site: always both languages in the same change (`src/data/en.ts` and `src/data/de.ts`, the MDX files under `en/` and `de/`). Run new text through `humanizer` before committing.
    - Facts about Microsoft products or certificates: check them with `microsoft-docs`.
 3. **Check**: `npm run check`, `npm run build` and `npm run test:links`, then look at the changed pages in English and German.
@@ -22,5 +22,5 @@ Never change the version in `package.json` or edit released entries in `CHANGELO
 ## Not tied to a step
 
 - `claude-code-setup` suggests hooks, skills and other automations for this repository. Run it again when the workflow changes.
-- `github` (the GitHub MCP server) and `gh` both work for pull requests, checks and releases.
-- `legal-builder-hub` only becomes relevant if the site ever gets an imprint or a privacy notice.
+- `gh` handles pull requests, checks and releases.
+- Plugins whose MCP servers need a sign-in (`design`, `github`, `legal-builder-hub`) are switched off on purpose; leave them off.
