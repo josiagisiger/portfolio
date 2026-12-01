@@ -7,10 +7,11 @@ Josia Gisiger's portfolio: Astro and TypeScript, deployed to GitHub Pages. [READ
 1. **Branch** off a freshly pulled `dev`, named after the change: `feat/…`, `fix/…`, `docs/…`, `ci/…`, `chore/…`. Never commit to `dev` or `main` directly; their rulesets refuse it anyway.
 2. **Build the change.**
    - A larger feature, such as a new section or page type: `/feature-dev` (explore the code, design, then build).
-   - Layout, styling and motion: the `frontend-design` skill. To try out variants before choosing one, `playground`.
+   - Layout, styling and motion: the `frontend-design` skill. To try out variants before choosing one, `playground`. Then `design-critique` for hierarchy and consistency, `accessibility-review` for contrast, keyboard and focus, and `ux-copy` for buttons, labels and headings.
+   - Imprint, privacy and anything else legal: route each claim through `swiss-legal-source-authority-triage` to the official Swiss source (Fedlex, EDÖB) before writing it, and say on the page that it is not legal advice where that matters.
    - Text on the site: always both languages in the same change (`src/data/en.ts` and `src/data/de.ts`, the MDX files under `en/` and `de/`). Run new text through `humanizer` before committing.
    - Facts about Microsoft products or certificates: check them with `microsoft-docs`.
-3. **Check**: `npm run check`, `npm run build` and `npm run test:links`, then look at the changed pages in English and German.
+3. **Check**: `npm run check`, `npm run build` and `npm run test:links`, then look at the changed pages in English and German. For changed pages, also the `accessibility` and `web-quality-audit` skills from web-quality-skills (Lighthouse and axe, no sign-in).
 4. **Tidy** the changed code with the `code-simplifier` agent.
 5. **Commit** with conventional titles, `type(scope): summary` in plain language. `/commit` from commit-commands writes them.
 6. **Review** before opening the pull request: `/review-pr` from pr-review-toolkit, or `/code-review`. Changes to workflows, dependencies or anything near a token also get `/security-review` or the claude-security plugin.
@@ -23,4 +24,4 @@ Never change the version in `package.json` or edit released entries in `CHANGELO
 
 - `claude-code-setup` suggests hooks, skills and other automations for this repository. Run it again when the workflow changes.
 - `gh` handles pull requests, checks and releases.
-- Plugins whose MCP servers need a sign-in (`design`, `github`, `legal-builder-hub`) are switched off on purpose; leave them off.
+- Plugins whose MCP servers need a sign-in (`design`, `github`, `legal-builder-hub`) are switched off on purpose; leave them off. Their useful skills live in `.claude/skills/` as copies from open-source repositories, listed with source, commit and licence in `.claude/skills/README.md`.
