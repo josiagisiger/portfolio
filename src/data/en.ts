@@ -20,7 +20,6 @@ const en = {
     github: 'See my code on GitHub',
     glance: [
       { label: 'Now', value: 'System Engineer, Julius Baer' },
-      { label: 'Trained as', value: 'ICT-Fachmann EFZ' },
       { label: 'Age', value: '{age}' },
       { label: 'Lives in', value: 'Oberrieden, canton of Zurich' },
       { label: 'Speaks', value: 'German, English (C1)' },
@@ -30,7 +29,7 @@ const en = {
   },
   work: {
     title: 'Where I work',
-    intro: "I've been at Julius Baer since 2023, first as an apprentice and now as a system engineer.",
+    intro: "I've worked at Julius Baer since 2023, today as a system engineer in Core Application Operation.",
     items: [
       {
         when: 'Aug 2026 – today',

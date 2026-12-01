@@ -2,8 +2,12 @@
 import '@fontsource/ibm-plex-sans/latin-400.css';
 import '@fontsource/ibm-plex-sans/latin-500.css';
 import '@fontsource/ibm-plex-sans/latin-600.css';
-import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-600.css';
 import '../styles/global.css';
+// Imported with ?url so the file name carries a content hash: browsers keep favicons long after
+// the file changes, and kept showing the old JG icon under the old, unhashed address.
+import favicon from '../assets/favicon.svg?url&no-inline';
 import { getContent } from '../data';
 import { href, homePath, legalPath, locales, type Locale } from '../i18n/routes';
 
@@ -43,7 +47,7 @@ const ext = { target: '_blank', rel: 'noopener' };
     <meta name="description" content={description} />
     <link rel="canonical" href={absolute(alternates[lang])} />
     {locales.map((l) => <link rel="alternate" hreflang={l} href={absolute(alternates[l])} />)}
-    <link rel="icon" href={href('assets/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={favicon} type="image/svg+xml" />
     <link rel="sitemap" href={href('sitemap-index.xml')} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />

@@ -32,7 +32,7 @@ Work, projects, certificates and a timeline, in English and German.
 | --- | --- |
 | Framework | [Astro](https://astro.build) 7 with TypeScript in strict mode. The output is static HTML and CSS plus one small script. |
 | Content | Project pages are MDX files in a typed content collection (`src/content.config.ts`). All other text lives in `src/data/en.ts` and `src/data/de.ts`, which must fill the same `SiteContent` type, so a missing translation fails the type check. |
-| Assets | IBM Plex Sans and Source Serif 4, self-hosted through Fontsource. Icons from [Tabler Icons](https://tabler.io/icons) in one SVG sprite. |
+| Assets | IBM Plex Sans and IBM Plex Mono, self-hosted through Fontsource. Icons from [Tabler Icons](https://tabler.io/icons) in one SVG sprite. |
 | Hosting | GitHub Pages, deployed by GitHub Actions from `main`. |
 
 ## How changes get in
@@ -44,32 +44,6 @@ Every change goes through a pull request into `dev`, and it only merges when thr
 - **Conventional PR title**: `feat(projects): …`, `fix: …` and so on.
 
 `dev` goes to `main` in bundles of several changes. [release-please](https://github.com/googleapis/release-please) turns the titles into versions, [release notes](CHANGELOG.md) and [GitHub releases](https://github.com/josiagisiger/portfolio/releases), and Dependabot keeps the dependencies current. [CONTRIBUTING.md](CONTRIBUTING.md) has the details.
-
-## Structure
-
-```
-src/
-  content/projects/{en,de}/*.mdx   project pages and project cards
-  content/legal/{en,de}.md         imprint, disclaimer and privacy
-  data/{en,de}.ts                  texts of the home page
-  components/                      sections, cards and MDX components
-  layouts/Base.astro               page frame: head, header, footer
-  plugins/rehype.ts                turns ## headings into two-column sections, opens external links in a new tab
-  scripts/site.ts                  folding sections, timeline filter, scroll effects
-  styles/global.css
-scripts/                           link and accessibility checks
-```
-
-## Run it locally
-
-```sh
-npm install
-npm run dev          # local server at http://localhost:4321/portfolio/
-npm run check        # TypeScript and Astro diagnostics
-npm run build        # static site in dist/
-npm run test:links   # every internal link and anchor in dist/
-npm run test:a11y    # every page through pa11y-ci and axe (WCAG 2 AA)
-```
 
 ## Rights
 
