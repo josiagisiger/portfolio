@@ -14,6 +14,11 @@ on:
 permissions:
   contents: read
 
+# pa11y-ci brings puppeteer, which would download its own Chrome on npm ci. The runners
+# already have Google Chrome, and only the Accessibility job needs a browser.
+env:
+  PUPPETEER_SKIP_DOWNLOAD: 'true'
+
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
@@ -38,6 +43,24 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
+  # Every page of the built site through pa11y-ci with the axe rules (WCAG 2 AA). It builds the
+  # site again instead of sharing the artifact: the build takes a second, the download as long.
+  a11y:
+    name: Accessibility
+    runs-on: ubuntu-latest
+    env:
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check accessibility
+        run: npm run test:a11y
 
   deploy:
     name: Deploy to GitHub Pages
