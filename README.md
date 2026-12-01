@@ -4,7 +4,7 @@
 
 # Josia Gisiger
 
-Personal website of a system engineer in Zurich, trained as ICT-Fachmann EFZ.<br>
+Personal website of a system engineer in Zurich.<br>
 Work, projects, certificates and a timeline, in English and German.
 
 **[Open the site](https://josiagisiger.github.io/portfolio/)** · [Deutsch](https://josiagisiger.github.io/portfolio/de/) · [Releases](https://github.com/josiagisiger/portfolio/releases) · [Changelog](CHANGELOG.md)
@@ -16,22 +16,11 @@ Work, projects, certificates and a timeline, in English and German.
 [![WCAG 2 AA, checked with axe](https://img.shields.io/badge/WCAG_2_AA-checked_with_axe-2f6f86)](scripts/check-a11y.mjs)
 [![Conventional Commits](https://img.shields.io/badge/commits-conventional-2f6f86?logo=conventionalcommits&logoColor=white)](CONTRIBUTING.md)
 
-<br>
-
-<img src=".github/assets/home.webp" alt="The home page: the name, the current role and the facts at a glance next to it" width="880">
-
 </div>
 
 ## On the site
 
-<table>
-  <tr>
-    <td><img src=".github/assets/project.webp" alt="A project page: moving private code to GitLab or Codeberg, with status and facts" width="600"></td>
-    <td><img src=".github/assets/phone.webp" alt="The home page on a phone" width="230"></td>
-  </tr>
-</table>
-
-- **Work and training**: the current role, the apprenticeship, schools and certificates, with details that fold open.
+- **Work**: the current role, the work history, schools and certificates, with details that fold open.
 - **Projects**, most with a page of their own: the Cloud-native Bootcamp, a self-hosted Immich server, the conveniat27 website and app, and the evaluation of GitLab and Codeberg.
 - **A timeline** of work, school, free time and military service that filters by kind.
 - **English and German** throughout. The language switch keeps the section you are reading.
