@@ -16,7 +16,7 @@ Josia Gisiger's portfolio: Astro and TypeScript, deployed to GitHub Pages. [READ
 5. **Commit** with conventional titles, `type(scope): summary` in plain language. `/commit` from commit-commands writes them.
 6. **Review** before opening the pull request: `/review-pr` from pr-review-toolkit, or `/code-review`. Changes to workflows, dependencies or anything near a token also get `/security-review` or the claude-security plugin.
 7. **Pull request into `dev`** with the same kind of title, for example with `/commit-push-pr`. Squash-merge it once `Check and build` and `Conventional PR title` are green, then remove merged local branches with `/clean_gone`.
-8. **Release only when Josia asks**: a pull request from `dev` into `main` titled `chore: release dev into main`, merged with a merge commit. release-please then keeps a `chore(main): release x.y.z` pull request open; merge it when Josia wants the version cut.
+8. **Release only when Josia asks, and in bundles**: never open a release for a single pull request; `dev` collects several changes first. The release is a pull request from `dev` into `main` titled `chore: release dev into main`, merged with a merge commit. release-please then keeps one `chore(main): release x.y.z` pull request open that gathers everything since the last version; merge it when Josia wants the version cut.
 
 Never change the version in `package.json` or edit released entries in `CHANGELOG.md`; release-please writes both.
 
