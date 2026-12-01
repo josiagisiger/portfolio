@@ -32,7 +32,7 @@ Work, projects, certificates and a timeline, in English and German.
 | --- | --- |
 | Framework | [Astro](https://astro.build) 7 with TypeScript in strict mode. The output is static HTML and CSS plus one small script. |
 | Content | Project pages are MDX files in a typed content collection (`src/content.config.ts`). All other text lives in `src/data/en.ts` and `src/data/de.ts`, which must fill the same `SiteContent` type, so a missing translation fails the type check. |
-| Assets | IBM Plex Sans and Source Serif 4, self-hosted through Fontsource. Icons from [Tabler Icons](https://tabler.io/icons) in one SVG sprite. |
+| Assets | IBM Plex Sans and IBM Plex Mono, self-hosted through Fontsource. Icons from [Tabler Icons](https://tabler.io/icons) in one SVG sprite. |
 | Hosting | GitHub Pages, deployed by GitHub Actions from `main`. |
 
 ## How changes get in

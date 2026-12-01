@@ -28,7 +28,7 @@ Unless stated otherwise, everything on this site belongs to me: texts, images, d
 A few parts belong to others and keep their own licences:
 
 - Icons: [Tabler Icons](https://tabler.io/icons), MIT License
-- Fonts: [IBM Plex Sans](https://github.com/IBM/plex) and [Source Serif 4](https://github.com/adobe-fonts/source-serif), SIL Open Font License 1.1
+- Fonts: [IBM Plex Sans and IBM Plex Mono](https://github.com/IBM/plex), SIL Open Font License 1.1
 
 ## Names and brands
 
