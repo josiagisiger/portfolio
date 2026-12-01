@@ -214,13 +214,14 @@ const de = {
     email: 'An josia.gisiger@ik.me schreiben',
     linkedin: 'Nachricht auf LinkedIn senden',
   },
-  footer: { source: 'Quellcode', builtWith: 'Gebaut mit Astro' },
+  footer: { source: 'Quellcode', builtWith: 'Gebaut mit Astro', imprint: 'Impressum' },
   projectPage: {
     back: 'Alle Projekte',
     next: 'Nächstes Projekt',
     status: 'Status',
     kinds: { school: 'Schulprojekt', free: 'Freizeitprojekt' },
   },
+  legalPage: { back: 'Startseite' },
   notFound: {
     title: 'Seite nicht gefunden',
     text: 'Diese Seite gibt es nicht, oder sie ist umgezogen.',

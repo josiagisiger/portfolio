@@ -9,6 +9,7 @@
     "check": "astro check",
     "build": "astro build",
     "test:links": "node scripts/check-links.mjs dist /portfolio/",
+    "test:a11y": "node scripts/check-a11y.mjs",
     "preview": "astro preview"
   },
   "engines": {
@@ -25,6 +26,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/hast": "^3.0.5",
+    "pa11y-ci": "^5.0.0",
     "typescript": "^6.0.3"
   }
 }

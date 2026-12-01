@@ -8,7 +8,7 @@ A personal site, run like a team project: every change goes through a pull reque
 - `dev` collects the changes for the next release.
 - Work happens on short branches off `dev`, named after the change: `feat/code-move-page`, `fix/footer-link`, `docs/readme`.
 
-Rulesets protect `main` and `dev` alike: no direct pushes, no force pushes, no deleting, and a pull request merges only when `Check and build` and `Conventional PR title` are green.
+Rulesets protect `main` and `dev` alike: no direct pushes, no force pushes, no deleting, and a pull request merges only when `Check and build`, `Accessibility` and `Conventional PR title` are green.
 
 ## Pull request titles
 
@@ -27,7 +27,8 @@ chore(deps): bump astro from 7.4.13 to 7.5.0
 | `perf` | the same site, faster | patch |
 | `revert` | undoing an earlier change | patch |
 | `chore(deps)` | dependency updates, usually from Dependabot | patch |
-| `refactor`, `style`, `test`, `build`, `ci`, `docs`, `chore` | code, tooling and documentation that visitors do not see | none |
+| `docs`, `ci`, `build`, `refactor`, `style`, `test` | documentation, tooling and code that visitors do not see | patch, listed in the release notes |
+| `chore` | housekeeping, such as release and merge-back commits | none, not listed |
 
 A `!` after the type or scope, as in `feat!:`, marks a breaking change and raises the major version. Scopes in use: `home`, `projects`, `i18n`, `design`, `deps`.
 
@@ -40,7 +41,9 @@ The `PR title` workflow checks every title and fails the pull request if it does
 
 ## Releases
 
-[release-please](https://github.com/googleapis/release-please) keeps one release pull request open against `main`, titled `chore(main): release x.y.z`. It takes the version from the titles since the last release and writes [CHANGELOG.md](CHANGELOG.md). Merging it tags the release and publishes it on GitHub. A pull request then merges `main` back into `dev` on its own, so `dev` carries the new version too.
+A release bundles several changes. `dev` collects pull requests, and it goes to `main` as `chore: release dev into main` once it holds a set worth shipping together, never after each pull request on its own.
+
+[release-please](https://github.com/googleapis/release-please) keeps one release pull request open against `main`, titled `chore(main): release x.y.z`. It takes the version from the titles since the last release and writes [CHANGELOG.md](CHANGELOG.md). Every merge into `main` adds to that same pull request, so a version gathers everything since the last one. Merging it tags the release and publishes it on GitHub, with all of those changes in the notes. A pull request then merges `main` back into `dev` on its own, so `dev` carries the new version too.
 
 Never change the version in `package.json` by hand.
 

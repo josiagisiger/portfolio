@@ -9,6 +9,12 @@
     { "type": "fix", "section": "Bug Fixes" },
     { "type": "perf", "section": "Performance" },
     { "type": "revert", "section": "Reverts" },
+    { "type": "docs", "section": "Documentation" },
+    { "type": "refactor", "section": "Code" },
+    { "type": "style", "section": "Code" },
+    { "type": "test", "section": "Code" },
+    { "type": "build", "section": "Build and CI" },
+    { "type": "ci", "section": "Build and CI" },
     { "type": "chore", "scope": "deps", "section": "Dependencies" },
     { "type": "chore", "scope": "deps-dev", "section": "Dependencies" }
   ],

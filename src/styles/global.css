@@ -405,8 +405,9 @@ code {
   left: 0;
   right: 0;
   top: -2px;
-  height: 2px;
-  background: var(--c);
+  /* A border, not a background: axe cannot rule out a coloured pseudo-element behind the
+     status badge's text and reports its contrast as unknown. */
+  border-top: 2px solid var(--c);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
