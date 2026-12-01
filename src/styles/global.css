@@ -528,6 +528,7 @@ code {
   margin-top: 24px;
 }
 .outside .where { margin-bottom: 10px; }
+.outside-more { margin-top: 32px; }
 
 /* Timeline: date, category, then what happened */
 .tl-label {
@@ -649,6 +650,24 @@ code {
 .page-body .plan,
 .page-body ul { margin-bottom: 10px; }
 
+/* Free-time page: one card per hobby, in the free-time colours of the project cards */
+.hobbies {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 72px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 48px;
+}
+.hobbies > li {
+  border-top: 2px solid var(--c-line);
+  padding: 18px 0 20px;
+}
+/* Cevi, the first and longest card, runs down the left column next to the next three */
+.hobbies > li:first-child { grid-row: span 3; }
+.hobbies h2 { font-size: 1.2rem; line-height: 1.3; letter-spacing: 0; }
+.hobbies .where { margin-bottom: 10px; }
+
 /* 404 */
 .not-found { padding-top: 72px; padding-bottom: 96px; }
 .not-found section + section { margin-top: 48px; }
@@ -719,7 +738,8 @@ code {
   .rows > li { grid-template-columns: 1fr; gap: 2px; }
   .timeline > li { grid-template-columns: auto 1fr; gap: 4px 12px; }
   .timeline > li > div { grid-column: 1 / -1; }
-  .project-list { grid-template-columns: 1fr; }
+  .project-list, .hobbies { grid-template-columns: 1fr; }
+  .hobbies > li:first-child { grid-row: auto; }
   .skills { grid-template-columns: 1fr 1fr; gap: 24px; }
   .outside { grid-template-columns: 1fr; gap: 28px; }
   .certs summary { grid-template-columns: 1fr; }

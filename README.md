@@ -23,6 +23,7 @@ Work, projects, certificates and a timeline, in English and German.
 - **Work**: the current role, the work history, schools and certificates, with details that fold open.
 - **Projects**, most with a page of their own: the Cloud-native Bootcamp, a self-hosted Immich server, the conveniat27 website and app, and the evaluation of GitLab and Codeberg.
 - **A timeline** of work, school, free time and military service that filters by kind.
+- **Free time**: a page about Cevi, the fire brigade and other hobbies.
 - **English and German** throughout. The language switch keeps the section you are reading.
 - **No cookies and no tracking.** Fonts and icons come with the site, nothing loads from other servers. Details in the [imprint](https://josiagisiger.github.io/portfolio/imprint/).
 
