@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "addy-web-quality-skills": {
+      "source": {
+        "source": "github",
+        "repo": "addyosmani/web-quality-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "web-quality-skills@addy-web-quality-skills": true
+  }
+}
