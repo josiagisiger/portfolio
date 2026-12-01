@@ -157,18 +157,20 @@ const en = {
     title: 'Outside work',
     items: [
       {
-        title: 'Leader at Cevi Schweiz',
+        title: 'Leader at Cevi Oberrieden-Horgen',
         icon: 'campfire',
-        since: 'Since 2017',
-        text: "Group and camp leader with the J+S camp leader qualification for camp sports and trekking. I also run our booth at the Chilbi Oberrieden, help manage our buildings and equipment, and teach on courses for Cevi Region Zürich. Since March 2024 I've also been on the project team of conveniat27, the national Cevi camp, responsible for the Stabsstelle Admin.",
+        since: 'Since 2009, leader since 2017',
+        text: 'I lead a group, I\'m a leader on our camps and I help manage our buildings and equipment. I also run our booth at the Chilbi Oberrieden and teach on Cevi Region Zürich courses. Since March 2024 I\'ve been on the project team of <a href="projects/conveniat27/">conveniat27</a>, the national Cevi camp.',
       },
       {
-        title: 'Firefighter at Feuerwehr Thalwil-Oberrieden',
+        title: 'Firefighter at Feuerwehr Thalwil/Oberrieden',
         icon: 'firetruck',
         since: 'Since 2023',
-        text: 'Volunteer firefighter in the local fire brigade.',
+        text: 'I go to the regular exercises and turn out when the pager goes off.',
       },
     ],
+    also: 'I also hike in the mountains, play guitar, listen to rock and metal and play story games with friends. At home I try out new tools in containers.',
+    more: 'More about my free time',
   },
   timeline: {
     title: 'Timeline',
@@ -178,13 +180,6 @@ const en = {
     kinds: { work: 'Work', school: 'School', free: 'Free time', mil: 'Military' },
     upcomingLabel: 'Coming up',
     upcoming: [
-      {
-        when: 'Feb – Nov 2027',
-        kind: 'mil',
-        title: 'Military service as a Rettungssoldat',
-        where: 'Wangen an der Aare',
-        text: "I'll do my recruit school (RS) as a rescue soldier in Wangen an der Aare, where all of the Swiss Army's rescue troops are trained. The rescue troops support civil authorities with disaster relief and rescue operations. As a <em>Durchdiener</em> I'll complete my whole service in one block, probably until November 2027, instead of returning for refresher courses every year.",
-      },
       {
         when: 'Later',
         kind: 'school',
@@ -196,6 +191,13 @@ const en = {
           'Dipl. Informatiker/in HF Plattformentwicklung with a focus on cyber security at ipso! Bildung',
         ],
       },
+      {
+        when: 'Feb – Nov 2027',
+        kind: 'mil',
+        title: 'Military service as a Rettungssoldat',
+        where: 'Wangen an der Aare',
+        text: "I'll do my recruit school (RS) as a rescue soldier in Wangen an der Aare, where all of the Swiss Army's rescue troops are trained. The rescue troops support civil authorities with disaster relief and rescue operations. As a <em>Durchdiener</em> I'll complete my whole service in one block, probably until November 2027, instead of returning for refresher courses every year.",
+      },
     ],
     pastLabel: 'So far',
     past: [
@@ -204,6 +206,7 @@ const en = {
       { when: 'Jul 2026', kind: 'school', text: 'Graduated as ICT-Fachmann EFZ with a 5.3 and the award for finishing <em>im Rang</em>.' },
       { when: 'Jul 2026', kind: 'school', text: 'Finished the TBZ Cloud-native Bootcamp with certificates for modules 346 and 169.' },
       { when: 'Mar 2024', kind: 'free', text: 'Joined the project team of conveniat27, the national Cevi camp, responsible for the Stabsstelle Admin.' },
+      { when: '2023', kind: 'free', text: 'Joined Feuerwehr Thalwil/Oberrieden.' },
       { when: 'Aug 2023', kind: 'work', text: 'Started my apprenticeship as ICT-Fachmann EFZ at Julius Baer.' },
     ],
   },
@@ -221,6 +224,56 @@ const en = {
     kinds: { school: 'School project', free: 'Free-time project' },
   },
   legalPage: { back: 'Home page' },
+  freeTime: {
+    title: 'Free time',
+    description: 'Josia Gisiger outside work: leader at Cevi Oberrieden-Horgen, firefighter in Thalwil and Oberrieden, and hiking, guitar, games and Linux at home.',
+    subtitle: "Cevi, the fire brigade and what else I do when I'm not working.",
+    back: 'Home page',
+    items: [
+      {
+        title: 'Cevi Oberrieden-Horgen',
+        icon: 'campfire',
+        meta: 'Since 2009, leader since 2017',
+        body: [
+          "I joined Cevi as a child in 2009 and have been a leader since 2017. These days I lead a group, I'm a leader on our camps and I help manage our buildings and equipment. I also run our booth at the Chilbi Oberrieden and teach on Cevi Region Zürich courses. At Cevi I go by Chnobli.",
+          'I hold the J+S leader qualification for camp sports and trekking. I stay because I like being outdoors and I like the people. And I want the kids today to get what I got as a participant.',
+          'Since March 2024 I\'ve also been on the project team of conveniat27, the national Cevi camp in summer 2027. More on that on the <a href="../projects/conveniat27/">conveniat27 project page</a>.',
+        ],
+        link: { href: 'https://cevioho.ch/', label: 'Visit cevioho.ch' },
+      },
+      {
+        title: 'Feuerwehr Thalwil/Oberrieden',
+        icon: 'firetruck',
+        meta: 'Since 2023',
+        body: ["I'm a member of the fire brigade for Thalwil and Oberrieden. I go to the regular exercises and turn out when the pager goes off."],
+        link: { href: 'https://www.talo.ch/', label: 'Visit talo.ch' },
+      },
+      {
+        title: 'Hiking',
+        icon: 'mountain',
+        meta: 'Day hikes and trekking',
+        body: ['On free days I head into the mountains for a day hike. With Cevi I go trekking.'],
+      },
+      {
+        title: 'Guitar and music',
+        icon: 'music',
+        meta: 'Guitar since I was a child',
+        body: ["I've played guitar since I was a child, for fun on my own and at the campfire with Cevi. I mostly listen to rock and metal, and I go to concerts when I can."],
+      },
+      {
+        title: 'Video games',
+        icon: 'device-gamepad-2',
+        meta: 'Story games and RPGs',
+        body: ['I like games with a good story, RPGs above all, and I usually play them with friends.'],
+      },
+      {
+        title: 'Tech at home',
+        icon: 'terminal-2',
+        meta: 'Linux and containers',
+        body: ['My computer at home runs <a href="../#setup">Linux</a>, and I use containers to try out new tools. Two projects on this site go with it: my <a href="../projects/immich/">Immich photo server</a> and <a href="../#dotfiles">my own dotfiles</a>.'],
+      },
+    ],
+  },
   notFound: {
     title: 'Page not found',
     text: "This page doesn't exist, or it has moved.",

@@ -1,11 +1,14 @@
 ---
 import Icon from '../Icon.astro';
+import { freeTimePath, href, type Locale } from '../../i18n/routes';
 import type { SiteContent } from '../../data/types';
 
 interface Props {
+  lang: Locale;
   t: SiteContent;
 }
 
+const { lang } = Astro.props;
 const { outside } = Astro.props.t;
 ---
 
@@ -24,5 +27,9 @@ const { outside } = Astro.props.t;
         </div>
       ))
     }
+  </div>
+  <div class="outside-more prose">
+    <p set:html={outside.also} />
+    <a class="more" href={href(freeTimePath(lang))}>{outside.more}<Icon name="arrow-right" /></a>
   </div>
 </section>

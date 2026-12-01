@@ -92,7 +92,7 @@ function revealOnScroll() {
 
   const targets = $$(
     '.block > h2, .split > header, .group-head, .rows > li, .project-list > li, .certs details, ' +
-      '.skills > div, .outside > div, .prose, .filters, .page-body .split, .next',
+      '.skills > div, .outside > div, .prose, .filters, .page-body .split, .hobbies > li, .next',
   );
   for (const el of targets) {
     if (el.getBoundingClientRect().top < window.innerHeight) continue;
