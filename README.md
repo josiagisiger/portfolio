@@ -14,6 +14,7 @@ Personal website of Josia Gisiger, hosted with GitHub Pages:
 - All other text lives in typed data files (`src/data/en.ts`, `src/data/de.ts`). Both must fill the same `SiteContent` type, so a missing translation fails the type check.
 - Fonts are self-hosted through Fontsource, icons come from [Tabler Icons](https://tabler.io/icons) (MIT License) as a sprite in `public/assets/icons.svg`.
 - A GitHub Actions workflow (`.github/workflows/deploy.yml`) type-checks, builds and link-checks every pull request, and deploys `main` to GitHub Pages.
+- Pull request titles are [conventional commits](https://www.conventionalcommits.org/). [release-please](https://github.com/googleapis/release-please) turns them into versions, [release notes](CHANGELOG.md) and GitHub releases. Dependabot keeps the dependencies current.
 
 ## Structure
 
@@ -38,5 +39,5 @@ npm run build        # static site in dist/
 npm run test:links   # every internal link and anchor in dist/
 ```
 
-Commit to the `dev` branch and open a pull request into `main`.
-`main` is protected: the pull request needs a green build, and the live site only changes when it is merged.
+Changes go through pull requests into `dev`, titled like `feat(projects): add the code move page`. A release merges `dev` into `main` as `chore: release dev into main`, and only that changes the live site.
+[CONTRIBUTING.md](CONTRIBUTING.md) explains the branches, the title types and how releases are made.
