@@ -59,7 +59,7 @@ const ext = { target: '_blank', rel: 'noopener' };
         <nav aria-label={t.nav.label}>
           {nav.map(([id, label]) => <a href={isHome ? `#${id}` : `${home}#${id}`}>{label}</a>)}
         </nav>
-        <div class="lang" aria-label={t.nav.language}>
+        <div class="lang" role="group" aria-label={t.nav.language}>
           {
             locales.map((l) =>
               l === lang ? (
