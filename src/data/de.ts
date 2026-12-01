@@ -157,18 +157,20 @@ const de = {
     title: 'Neben der Arbeit',
     items: [
       {
-        title: 'Leiter im Cevi Schweiz',
+        title: 'Leiter im Cevi Oberrieden-Horgen',
         icon: 'campfire',
-        since: 'Seit 2017',
-        text: 'Stufen- und Lagerleiter mit der J+S-Leiteranerkennung Lagersport/Trekking. Ausserdem organisiere ich unseren Stand an der Chilbi Oberrieden, helfe bei der Verwaltung von Liegenschaften und Material und arbeite im Kursangebot der Cevi Region Zürich mit. Seit März 2024 bin ich zudem im Projektteam des conveniat27, des nationalen Cevi-Lagers, verantwortlich für die Stabsstelle Admin.',
+        since: 'Seit 2009, Leiter seit 2017',
+        text: 'Ich leite eine Stufe, bin Leiter in unseren Lagern und helfe bei der Verwaltung von Liegenschaften und Material. Ausserdem organisiere ich unseren Stand an der Chilbi Oberrieden und arbeite im Kursangebot der Cevi Region Zürich mit. Seit März 2024 bin ich im Projektteam des <a href="projekte/conveniat27/">conveniat27</a>, des nationalen Cevi-Lagers.',
       },
       {
-        title: 'Feuerwehrsoldat bei der Feuerwehr Thalwil-Oberrieden',
+        title: 'Feuerwehrmann bei der Feuerwehr Thalwil/Oberrieden',
         icon: 'firetruck',
         since: 'Seit 2023',
-        text: 'Freiwilliger Feuerwehrsoldat in der lokalen Feuerwehr.',
+        text: 'Ich gehe an die regelmässigen Übungen und rücke aus, wenn der Pager losgeht.',
       },
     ],
+    also: 'Sonst wandere ich in den Bergen, spiele Gitarre, höre Rock und Metal und spiele mit Freunden Games mit einer guten Story. Zu Hause probiere ich neue Tools in Containern aus.',
+    more: 'Mehr über meine Freizeit',
   },
   timeline: {
     title: 'Zeitleiste',
@@ -178,13 +180,6 @@ const de = {
     kinds: { work: 'Arbeit', school: 'Schule', free: 'Freizeit', mil: 'Militär' },
     upcomingLabel: 'Demnächst',
     upcoming: [
-      {
-        when: 'Feb. – Nov. 2027',
-        kind: 'mil',
-        title: 'Militärdienst als Rettungssoldat',
-        where: 'Wangen an der Aare',
-        text: 'Ich absolviere die Rekrutenschule (RS) als Rettungssoldat in Wangen an der Aare, wo alle Rettungstruppen der Armee ausgebildet werden. Die Rettungstruppen unterstützen zivile Behörden bei Katastrophenhilfe und Rettungseinsätzen. Als <em>Durchdiener</em> leiste ich meinen ganzen Dienst am Stück, voraussichtlich bis November 2027, statt jedes Jahr in den WK einzurücken.',
-      },
       {
         when: 'Später',
         kind: 'school',
@@ -196,6 +191,13 @@ const de = {
           'Dipl. Informatiker/in HF Plattformentwicklung mit Schwerpunkt Cyber Security bei ipso! Bildung',
         ],
       },
+      {
+        when: 'Feb. – Nov. 2027',
+        kind: 'mil',
+        title: 'Militärdienst als Rettungssoldat',
+        where: 'Wangen an der Aare',
+        text: 'Ich absolviere die Rekrutenschule (RS) als Rettungssoldat in Wangen an der Aare, wo alle Rettungstruppen der Armee ausgebildet werden. Die Rettungstruppen unterstützen zivile Behörden bei Katastrophenhilfe und Rettungseinsätzen. Als <em>Durchdiener</em> leiste ich meinen ganzen Dienst am Stück, voraussichtlich bis November 2027, statt jedes Jahr in den WK einzurücken.',
+      },
     ],
     pastLabel: 'Bisher',
     past: [
@@ -204,6 +206,7 @@ const de = {
       { when: 'Juli 2026', kind: 'school', text: 'Lehrabschluss als ICT-Fachmann EFZ mit 5.3 und Auszeichnung für den Abschluss <em>im Rang</em>.' },
       { when: 'Juli 2026', kind: 'school', text: 'Cloud-native Bootcamp der TBZ abgeschlossen, mit Zertifikaten für die Module 346 und 169.' },
       { when: 'März 2024', kind: 'free', text: 'Einstieg ins Projektteam des conveniat27, des nationalen Cevi-Lagers, verantwortlich für die Stabsstelle Admin.' },
+      { when: '2023', kind: 'free', text: 'Eintritt in die Feuerwehr Thalwil/Oberrieden.' },
       { when: 'Aug. 2023', kind: 'work', text: 'Lehre als ICT-Fachmann EFZ bei Julius Bär begonnen.' },
     ],
   },
@@ -221,6 +224,56 @@ const de = {
     kinds: { school: 'Schulprojekt', free: 'Freizeitprojekt' },
   },
   legalPage: { back: 'Startseite' },
+  freeTime: {
+    title: 'Freizeit',
+    description: 'Josia Gisiger neben der Arbeit: Leiter im Cevi Oberrieden-Horgen, in der Feuerwehr Thalwil/Oberrieden, dazu Wandern, Gitarre, Games und Linux zu Hause.',
+    subtitle: 'Der Cevi, die Feuerwehr und was ich sonst mache, wenn ich nicht arbeite.',
+    back: 'Startseite',
+    items: [
+      {
+        title: 'Cevi Oberrieden-Horgen',
+        icon: 'campfire',
+        meta: 'Seit 2009, Leiter seit 2017',
+        body: [
+          'Ich bin 2009 als Kind in den Cevi gekommen und seit 2017 Leiter. Heute leite ich eine Stufe, bin Leiter in unseren Lagern und helfe bei der Verwaltung von Liegenschaften und Material. Ausserdem organisiere ich unseren Stand an der Chilbi Oberrieden und arbeite im Kursangebot der Cevi Region Zürich mit. Im Cevi heisse ich Chnobli.',
+          'Ich habe die J+S-Leiteranerkennung Lagersport/Trekking. Ich bleibe dabei, weil ich gern draussen bin und die Leute mag. Und ich möchte, dass die Kinder heute bekommen, was ich als Teilnehmer bekommen habe.',
+          'Seit März 2024 bin ich zudem im Projektteam des conveniat27, des nationalen Cevi-Lagers im Sommer 2027. Mehr dazu auf der <a href="../projekte/conveniat27/">Projektseite zum conveniat27</a>.',
+        ],
+        link: { href: 'https://cevioho.ch/', label: 'Zu cevioho.ch' },
+      },
+      {
+        title: 'Feuerwehr Thalwil/Oberrieden',
+        icon: 'firetruck',
+        meta: 'Seit 2023',
+        body: ['Ich bin Mitglied der Feuerwehr von Thalwil und Oberrieden. Ich gehe an die regelmässigen Übungen und rücke aus, wenn der Pager losgeht.'],
+        link: { href: 'https://www.talo.ch/', label: 'Zu talo.ch' },
+      },
+      {
+        title: 'Wandern',
+        icon: 'mountain',
+        meta: 'Tageswanderungen und Trekking',
+        body: ['An freien Tagen gehe ich in die Berge auf eine Tageswanderung. Mit dem Cevi bin ich auf Trekkings unterwegs.'],
+      },
+      {
+        title: 'Gitarre und Musik',
+        icon: 'music',
+        meta: 'Gitarre seit der Kindheit',
+        body: ['Ich spiele seit meiner Kindheit Gitarre, für mich allein und am Lagerfeuer im Cevi. Ich höre vor allem Rock und Metal und gehe an Konzerte, wenn ich kann.'],
+      },
+      {
+        title: 'Games',
+        icon: 'device-gamepad-2',
+        meta: 'Story-Games und RPGs',
+        body: ['Ich mag Games mit einer guten Geschichte, vor allem RPGs, und spiele sie meistens mit Freunden.'],
+      },
+      {
+        title: 'Technik zu Hause',
+        icon: 'terminal-2',
+        meta: 'Linux und Container',
+        body: ['Mein Rechner zu Hause läuft mit <a href="../#setup">Linux</a>, und neue Tools probiere ich in Containern aus. Dazu passen zwei Projekte auf dieser Website: mein <a href="../projekte/immich/">Immich-Fotoserver</a> und <a href="../#dotfiles">meine eigenen Dotfiles</a>.'],
+      },
+    ],
+  },
   notFound: {
     title: 'Seite nicht gefunden',
     text: 'Diese Seite gibt es nicht, oder sie ist umgezogen.',

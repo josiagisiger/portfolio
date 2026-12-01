@@ -12,6 +12,9 @@ export const homePath = (lang: Locale) => (lang === 'en' ? '' : 'de/');
 export const projectPath = (lang: Locale, slug: string) =>
   lang === 'en' ? `projects/${slug}/` : `de/projekte/${slug}/`;
 
+/** Hobbies and free time, one page per language. */
+export const freeTimePath = (lang: Locale) => (lang === 'en' ? 'free-time/' : 'de/freizeit/');
+
 /** Imprint, disclaimer and privacy, one page per language. */
 export const legalPath = (lang: Locale) => (lang === 'en' ? 'imprint/' : 'de/impressum/');
 

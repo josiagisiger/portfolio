@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { getContent } from '../data';
+import { freeTimePath, homePath, href, type Locale } from '../i18n/routes';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const page = getContent(lang).freeTime;
+---
+
+<Base
+  lang={lang}
+  title={`${page.title} · Josia Gisiger`}
+  description={page.description}
+  alternates={{ en: freeTimePath('en'), de: freeTimePath('de') }}
+>
+  <main id="top" class="wrap group-free">
+    <a class="back" href={`${href(homePath(lang))}#outside`}><Icon name="arrow-left" />{page.back}</a>
+    <header class="page-head">
+      <div>
+        <h1>{page.title}</h1>
+        <p class="subtitle">{page.subtitle}</p>
+      </div>
+    </header>
+
+    <ul class="hobbies">
+      {
+        page.items.map((item) => (
+          <li>
+            <div class="p-head">
+              <span class="p-icon"><Icon name={item.icon} /></span>
+              <h2>{item.title}</h2>
+            </div>
+            <p class="where">{item.meta}</p>
+            {item.body.map((p) => (
+              <p set:html={p} />
+            ))}
+            {item.link && (
+              <a class="more" href={item.link.href} target="_blank" rel="noopener">
+                {item.link.label}
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Base>
